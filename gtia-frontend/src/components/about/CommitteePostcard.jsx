@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CardFlip from "@/components/kokonutui/card-flip";
+import ImagePlaceholder from "@/components/ImagePlaceholder";
 
 const Stamp = ({ committee }) => (
   <div className="relative h-[100px] w-[100px] shrink-0 rounded-[3px]">
@@ -33,9 +34,12 @@ const PostcardFront = ({ committee }) => (
         className="absolute inset-0 size-full"
       />
     ) : (
-      // fallback should still feel like a place, not a blank swatch —
-      // swap this for a subtle pattern/illustration per committee, not a flat fill
-      <div className="absolute inset-0" role="img" aria-label={`${committee.title} photo placeholder`} />
+      <div className="absolute inset-0">
+        <ImagePlaceholder
+          label={`${committee.title} postcard`}
+          className="rounded-[16px]"
+        />
+      </div>
     )}
   </div>
 );
