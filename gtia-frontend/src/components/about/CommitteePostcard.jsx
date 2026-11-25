@@ -79,6 +79,12 @@ const PostcardBack = ({ committee }) => (
   </div>
 );
 
+// Touch screens fire mouseenter on tap but never mouseleave, which left
+// cards stuck flipped. Only use hover-to-flip where a real hover exists.
+const canHover =
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(hover: hover)").matches;
+
 /**
  * Committee postcard — KokonutUI 3D flip shell with Paper front/back faces.
  * Hover, click, and keyboard (Enter/Space) all flip the card.
@@ -100,8 +106,8 @@ const CommitteePostcard = ({ committee }) => {
   return (
     <CardFlip
       isFlipped={isFlipped}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={canHover ? () => setHovered(true) : undefined}
+      onMouseLeave={canHover ? () => setHovered(false) : undefined}
       onClick={toggle}
       onKeyDown={onKeyDown}
       ariaLabel={`${committee.title} postcard. ${

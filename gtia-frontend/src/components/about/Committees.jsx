@@ -17,7 +17,7 @@ const Committees = () => {
             Our Committees
           </h2>
           <p className="m-0 font-sans text-small font-medium leading-5 tracking-[0.04em] text-ink-soft">
-            Hover a card to flip the postcard
+            Hover or tap a card to flip the postcard
           </p>
         </div>
 
