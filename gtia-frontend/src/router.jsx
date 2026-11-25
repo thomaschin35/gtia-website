@@ -11,6 +11,7 @@ const About = lazy(() => import("./pages/About"));
 const Events = lazy(() => import("./pages/Events"));
 const Resources = lazy(() => import("./pages/Resources"));
 const CareerResources = lazy(() => import("./pages/CareerResources"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const withSuspense = (Component) => (
   <Suspense fallback={null}>
@@ -58,6 +59,10 @@ const router = createBrowserRouter([
       {
         path: "/join",
         element: <Navigate to="/resources#join" replace />,
+      },
+      {
+        path: "*",
+        element: withSuspense(NotFound),
       },
     ],
   },
