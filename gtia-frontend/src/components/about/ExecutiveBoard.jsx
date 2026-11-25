@@ -1,5 +1,5 @@
-// Swap to a public/ path when the photo is ready.
-const IMAGE_SRC = "public/assets/images/about/exec-board.PNG";
+// Path is relative to public/ (served from the site root).
+const IMAGE_SRC = "/assets/images/about/exec-board.PNG";
 
 /**
  * Executive Board — from Paper "GTIA About — Desktop" / Executive Board (82-0).

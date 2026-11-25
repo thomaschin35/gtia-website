@@ -1,5 +1,5 @@
-// Swap to a public/ path when the photo is ready.
-const IMAGE_SRC = "public/assets/images/about/about-us.JPG";
+// Path is relative to public/ (served from the site root).
+const IMAGE_SRC = "/assets/images/about/about-us.JPG";
 
 /**
  * Who We Are — from Paper "GTIA About — Desktop" / Who We Are (64-0).
