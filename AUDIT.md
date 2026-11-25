@@ -94,3 +94,9 @@ No page has horizontal overflow at 375px, 768px or 1440px, and nothing is cut of
 - **Events, mobile:** the carousels show one card at a time with arrows. This works, but there's no swipe hint or dot indicator.
 - **About Committees, mobile:** postcards stack one per row at 311px wide. The back face has a fixed 100px address column, which leaves little room for the description text at that width.
 - **Lazy routes:** each page is lazy-loaded with `fallback={null}`, so there's a brief blank screen on first visit to a page.
+
+## 7. Status after the fix pass
+
+Fixed on branch `claude/project-thread-v9zuux` (one commit each): B1, B2 (labeled placeholders), B3, B4, B5, B6, B7, B8, B9, B10, U1 (filler slides removed, template left in `testimonialsData.js`), and U5 (link relabeled).
+
+Still open, because each needs a decision or content from Thomas: U2 social URLs, U3 which contact email is right, U4 application form link, U6 and U7 link targets, U8 real event details and dates, U9–U10 and the photos in IMAGES_NEEDED.md, U11 dead code (left in place in case it's being kept for reference), U12 README, the image-size problem in section 5, and the responsive notes in section 6.
