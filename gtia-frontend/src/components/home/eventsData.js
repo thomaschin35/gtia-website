@@ -19,7 +19,7 @@ export const upcomingEvents = [
     id: 2,
     title: "Culture Fest",
     day: "15",
-    month: "MARCH",
+    month: "MAR",
     category: "ANNUAL EVENT",
     description:
       "A week-long celebration of culture from around the globe.",
@@ -29,7 +29,7 @@ export const upcomingEvents = [
   },
   {
     id: 3,
-    title: "Resume Workshop",
+    title: "Cultural Potluck",
     day: "22",
     month: "MAR",
     category: "INTERNAL",
