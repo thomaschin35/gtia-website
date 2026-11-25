@@ -95,7 +95,7 @@ export const community = {
         overline: "OFF CAMPUS",
         title: "Discovering Atlanta",
         body: "Community doesn't stop at the campus edge. Find international markets, authentic restaurants, and cultural hubs across the city.",
-        cta: "Read the Atlanta guide",
+        cta: "Ask us for recommendations",
         href: `mailto:${CONTACT_EMAIL}?subject=Atlanta%20recommendations`,
       },
     ],
