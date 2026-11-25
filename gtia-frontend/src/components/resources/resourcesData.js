@@ -21,7 +21,7 @@ export const careerHub = {
       body: "Learn from alumni who successfully navigated the full-time search and get the unwritten advice you won't find in a handbook.",
       cta: "Talk to alumni",
       href: `mailto:${CONTACT_EMAIL}?subject=Talk%20to%20alumni`,
-      ctaClass: "text-gold",
+      ctaClass: "text-gold-text",
     },
   ],
   doors: [
