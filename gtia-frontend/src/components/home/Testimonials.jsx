@@ -38,13 +38,15 @@ const autoplay = (slider) => {
  * Testimonials — Paper Testimonial section (2V-0).
  * Eyebrow + quote mark stay static; quote + attribution auto-rotate.
  */
+const rotates = testimonials.length > 1;
+
 const Testimonials = () => {
   const [sliderRef] = useKeenSlider(
     {
-      loop: true,
+      loop: rotates,
       slides: { perView: 1 },
     },
-    [autoplay]
+    rotates ? [autoplay] : []
   );
 
   return (
