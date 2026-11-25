@@ -3,6 +3,7 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import EventCard from "../home/EventCard";
 import { cn } from "@/lib/utils";
+import SectionHeading from "../shared/SectionHeading";
 
 /**
  * Event carousel — Paper Events section chrome + existing keen-slider.
@@ -57,19 +58,17 @@ const EventCarousel = ({
     <section id={id} className={cn("w-full scroll-mt-28", className)}>
       <div
         className={cn(
-          "mx-auto flex w-full max-w-[1440px] flex-col items-center gap-14 px-8 py-[104px] md:px-16",
+          "page-container flex flex-col items-center gap-12 py-section",
           contentClassName
         )}
       >
-        <div className="flex w-full max-w-[1256px] items-center justify-between gap-3.5">
-          <div className="flex min-w-0 flex-col items-start gap-3.5 text-left">
-            <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gt-gold">
-              {eyebrow}
-            </span>
-            <h2 className="m-0 font-sans text-[32px] font-bold tracking-[-0.01em] text-ink sm:text-h1 sm:leading-[54px]">
-              {title}
-            </h2>
-          </div>
+        <div className="flex w-full items-center justify-between gap-3">
+          <SectionHeading
+            size="h1"
+            eyebrow={eyebrow}
+            title={title}
+            className="flex-1"
+          />
 
           {showArrows && (
             <div className="flex shrink-0 items-center gap-2.5">
@@ -93,7 +92,7 @@ const EventCarousel = ({
           )}
         </div>
 
-        <div className="w-full max-w-[1256px] overflow-hidden">
+        <div className="w-full overflow-hidden">
           <div ref={sliderRef} className="keen-slider">
             {events.map((event) => (
               <div className="keen-slider__slide min-w-0" key={event.id}>
@@ -117,7 +116,7 @@ function Arrow({ direction, disabled, onClick }) {
       disabled={disabled}
       aria-label={isPrev ? "Previous events" : "Next events"}
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-pill border border-solid transition-opacity",
+        "flex size-11 shrink-0 items-center justify-center rounded-pill border transition-opacity",
         isPrev ? "border-line bg-white" : "border-ink bg-ink",
         disabled && "cursor-not-allowed opacity-40"
       )}

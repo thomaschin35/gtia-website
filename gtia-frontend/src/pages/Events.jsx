@@ -53,7 +53,7 @@ const Events = () => {
           title="Annual Events"
           events={annualEvents}
           className="bg-transparent"
-          contentClassName="relative z-10 pt-10 pb-[104px]"
+          contentClassName="relative z-10 pt-10"
         />
       </div>
       <EventCarousel
