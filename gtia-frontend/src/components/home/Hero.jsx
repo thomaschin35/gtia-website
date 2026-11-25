@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ArrowIcon from "../shared/ArrowIcon";
+import Eyebrow from "../shared/Eyebrow";
+import { buttonClass } from "../shared/buttonClass";
 
 // Placeholder globe (served from public/). Swap this file to update the hero art.
 const GLOBE_SRC = "/assets/images/home/globe1.png";
@@ -12,52 +15,28 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="hero relative w-full overflow-hidden"
-      style={{
-        backgroundImage:
-          "linear-gradient(180deg, var(--color-blue-25) 0%, var(--color-white) 100%)",
-      }}
+      className="hero relative w-full overflow-hidden bg-wash"
     >
-      <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] items-center px-8 pt-[150px] pb-[110px] md:px-16">
+      <div className="page-container relative flex min-h-[760px] items-center pt-nav pb-28">
         {/* Fixed-width copy column — forces headline wrap like Paper (560px) */}
         <div className="relative z-10 box-border flex w-[min(560px,100%)] min-w-0 shrink-0 flex-col items-start gap-8 text-left">
-          <div className="flex items-center gap-2.5">
-            <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
-            <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
-              GEORGIA TECH
-            </span>
-          </div>
+          <Eyebrow>GEORGIA TECH</Eyebrow>
 
-          <h1 className="m-0 w-full max-w-full whitespace-normal break-words text-left font-sans text-[40px] font-bold leading-[44px] tracking-[-0.02em] text-ink sm:text-[52px] sm:leading-[56px] lg:text-[64px] lg:leading-[66px]">
+          <h1 className="m-0 w-full break-words text-display font-bold text-ink">
             International Ambassadors at Georgia Tech
           </h1>
 
-          <p className="m-0 w-full max-w-[440px] text-left font-sans text-[18px] font-normal leading-[28px] text-ink-soft">
+          <p className="m-0 w-full max-w-[440px] text-body text-ink-soft">
             A student community connecting cultures, celebrating diversity, and
             building a global home on campus.
           </p>
 
           <Link
             to="/about"
-            className="inline-flex items-center gap-2.5 rounded-pill bg-ink px-[34px] py-[15px] font-sans text-[16px] font-semibold leading-[20px] tracking-[0.04em] text-white no-underline transition-transform hover:scale-[1.03]"
+            className={buttonClass()}
           >
             LEARN MORE
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <path
-                d="M5 12h14M13 6l6 6-6 6"
-                stroke="var(--color-gold)"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <ArrowIcon />
           </Link>
         </div>
 

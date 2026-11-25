@@ -1,4 +1,5 @@
 import { alumniLogos, sponsors } from "./alumniData";
+import Eyebrow from "../shared/Eyebrow";
 
 /**
  * Alumni + Sponsors — Paper Alumni section (36-0).
@@ -8,10 +9,8 @@ import { alumniLogos, sponsors } from "./alumniData";
 const Alumni = () => {
   return (
     <section className="w-full border-t border-line bg-blue-25">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-11 px-8 py-24 md:px-16">
-        <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gt-gold">
-          OUR ALUMNI ARE AT
-        </span>
+      <div className="page-container flex flex-col items-center gap-12 py-section">
+        <Eyebrow variant="centered">OUR ALUMNI ARE AT</Eyebrow>
 
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
           {alumniLogos.map((item) =>
@@ -25,7 +24,7 @@ const Alumni = () => {
             ) : (
               <span
                 key={item.id}
-                className="font-sans text-[32px] font-semibold leading-10 text-ink sm:text-[36px]"
+                className="text-h2 font-semibold text-ink"
               >
                 {item.name}
               </span>
@@ -34,9 +33,7 @@ const Alumni = () => {
         </div>
 
         <div className="flex w-full max-w-[760px] flex-col items-center gap-7 border-t border-line pt-12">
-          <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gt-gold">
-            OUR SPONSORS
-          </span>
+          <Eyebrow variant="centered">OUR SPONSORS</Eyebrow>
 
           <div className="flex flex-wrap items-center justify-center gap-12">
             {sponsors.map((sponsor) => (

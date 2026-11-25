@@ -1,6 +1,7 @@
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { testimonials } from "./testimonialsData";
+import Eyebrow from "../shared/Eyebrow";
 
 const autoplay = (slider) => {
   let timeout;
@@ -51,10 +52,8 @@ const Testimonials = () => {
 
   return (
     <section className="w-full bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-9 px-8 py-[112px] md:px-16">
-        <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gt-gold">
-          WHAT THEY SAY
-        </span>
+      <div className="page-container flex flex-col items-center gap-9 py-section">
+        <Eyebrow variant="centered">WHAT THEY SAY</Eyebrow>
 
         <svg
           width="46"
@@ -77,7 +76,7 @@ const Testimonials = () => {
               key={item.id}
               className="keen-slider__slide flex flex-col items-center gap-9"
             >
-              <blockquote className="m-0 w-[min(820px,100%)] text-center font-sans text-[26px] font-semibold leading-[34px] tracking-[-0.01em] text-ink sm:text-[34px] sm:leading-[46px]">
+              <blockquote className="m-0 w-[min(820px,100%)] text-center text-h2 font-semibold leading-[1.35] text-ink">
                 {item.quote}
               </blockquote>
 
@@ -95,10 +94,10 @@ const Testimonials = () => {
                   />
                 )}
                 <div className="flex flex-col gap-0.5 text-left">
-                  <span className="font-sans text-[17px] font-semibold leading-[22px] text-ink">
+                  <span className="text-item font-semibold text-ink">
                     {item.name}
                   </span>
-                  <span className="font-sans text-small font-normal leading-[18px] text-grey">
+                  <span className="text-small text-meta">
                     {item.meta}
                   </span>
                 </div>
