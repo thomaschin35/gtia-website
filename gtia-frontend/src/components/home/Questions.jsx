@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 const topics = [
   { id: "join", label: "How do I join GTIA?", href: "/resources#join" },
-  { id: "visa", label: "Visa & immigration help", href: "/resources#visa" },
+  { id: "career", label: "Finding work as an international student", href: "/resources/career" },
   { id: "community", label: "Finding community on campus", href: "/resources#community" },
   { id: "mentorship", label: "Mentorship & resources", href: "/resources#mentorship" },
 ];

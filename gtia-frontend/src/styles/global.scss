@@ -27,10 +27,62 @@
 // component's inner spacing is the only padding.
 .home footer,
 .about footer,
-.events footer {
+.events footer,
+.resources footer {
   background-color: var(--color-ink);
   color: var(--color-white);
   padding: 0;
+}
+
+// Resources — Bootstrap recenters headings; keep hub and extension copy left.
+.resources .resources-hero,
+.resources .resources-hero h1,
+.resources .resources-hero p,
+.resources .career-extension-hero,
+.resources .career-extension-hero h1,
+.resources .career-extension-hero p,
+.resources .career,
+.resources .career h2,
+.resources .career p,
+.resources .community,
+.resources .community h2,
+.resources .community p,
+.resources .mentorship,
+.resources .mentorship h2,
+.resources .mentorship p,
+.resources .join,
+.resources .join h2,
+.resources .join p,
+.resources .help,
+.resources .help h2,
+.resources .help p,
+.resources .career-doors,
+.resources .career-doors h2,
+.resources .career-doors p,
+.resources .career-practice,
+.resources .career-practice h2,
+.resources .career-practice p {
+  text-align: left;
+}
+
+.resources .resources-hero h1,
+.resources .career-extension-hero h1,
+.resources .career h2,
+.resources .community h2,
+.resources .mentorship h2,
+.resources .join h2,
+.resources .help h2,
+.resources .career-doors h2,
+.resources .career-practice h2 {
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+// Bootstrap `.border { border: ... !important }` wins over Tailwind
+// `border-line`. Use a page-scoped class instead.
+.resources .community-card-light {
+  border: 1px solid var(--color-line);
 }
 
 // Events hero — Bootstrap recenters headings; keep intro copy left.

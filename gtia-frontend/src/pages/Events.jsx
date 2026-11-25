@@ -32,15 +32,30 @@ const Events = () => {
   return (
     <div className="events min-h-screen bg-white font-sans text-ink">
       <Nav />
-      <EventIntro />
-      <EventCarousel
-        id="annual-events"
-        eyebrow="THIS YEAR"
-        title="Annual Events"
-        events={annualEvents}
-        className="bg-blue-25"
-        contentClassName="pt-10 pb-[104px]"
-      />
+      <div className="relative overflow-hidden bg-blue-25">
+        {/* Paper Events Band logo — absolute, bleeds into Annual */}
+        <div
+          className="pointer-events-none absolute top-20 -right-8 z-0 hidden size-[min(600px,55vw)] lg:block"
+          aria-hidden="true"
+        >
+          <div className="size-full overflow-hidden rounded-full bg-black">
+            <img
+              src="/assets/images/home/logo.gif"
+              alt=""
+              className="size-full object-cover object-center"
+            />
+          </div>
+        </div>
+        <EventIntro />
+        <EventCarousel
+          id="annual-events"
+          eyebrow="THIS YEAR"
+          title="Annual Events"
+          events={annualEvents}
+          className="bg-transparent"
+          contentClassName="relative z-10 pt-10 pb-[104px]"
+        />
+      </div>
       <EventCarousel
         id="workshop-events"
         eyebrow="ON CAMPUS"

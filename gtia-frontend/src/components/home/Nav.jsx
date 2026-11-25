@@ -4,7 +4,13 @@ import { Link, useLocation } from "react-router-dom";
 const navItems = [
   { name: "ABOUT", href: "/about#who-we-are" },
   { name: "EVENTS", href: "/events" },
+  { name: "RESOURCES", href: "/resources" },
 ];
+
+const isNavActive = (pathname, href) => {
+  const itemPath = href.split("#")[0];
+  return pathname === itemPath || pathname.startsWith(`${itemPath}/`);
+};
 
 const Nav = () => {
   const [open, setOpen] = useState(false);
@@ -29,14 +35,14 @@ const Nav = () => {
               key={item.name}
               to={item.href}
               className={`font-sans text-[15px] font-semibold leading-[18px] tracking-[0.06em] no-underline transition-opacity hover:opacity-70 ${
-                pathname === item.href ? "text-gold" : "text-ink"
+                isNavActive(pathname, item.href) ? "text-gold" : "text-ink"
               }`}
             >
               {item.name}
             </Link>
           ))}
           <Link
-            to="/join"
+            to="/resources#join"
             className="rounded-pill bg-ink px-[26px] py-[11px] font-sans text-[15px] font-semibold leading-[18px] tracking-[0.06em] text-white no-underline transition-transform hover:scale-[1.03]"
           >
             JOIN US
@@ -84,7 +90,7 @@ const Nav = () => {
               </Link>
             ))}
             <Link
-              to="/join"
+              to="/resources#join"
               onClick={() => setOpen(false)}
               className="mt-1 rounded-pill bg-ink px-4 py-3 text-center font-sans text-[15px] font-semibold tracking-[0.06em] text-white no-underline"
             >
