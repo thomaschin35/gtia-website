@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Event card — Paper Events / Event Card (1O-0): 400px, date badge, photo header.
- * Pass `href` when the destination is ready (defaults to "#").
+ * Pass `href` when the destination is ready. Without one (or with "#"),
+ * the card renders as a plain article instead of a link to nowhere.
  */
 const EventCard = ({
   title,
@@ -14,14 +15,18 @@ const EventCard = ({
   description,
   location,
   image,
-  href = "#",
+  href,
   className,
 }) => {
+  const isLink = Boolean(href) && href !== "#";
+  const Wrapper = isLink ? Link : "article";
+
   return (
-    <Link
-      to={href}
+    <Wrapper
+      {...(isLink ? { to: href } : {})}
       className={cn(
-        "flex w-[min(400px,100%)] shrink-0 flex-col overflow-hidden rounded-[16px] border border-solid border-line bg-white no-underline transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.1)]",
+        "flex w-[min(400px,100%)] shrink-0 flex-col overflow-hidden rounded-[16px] border border-solid border-line bg-white no-underline",
+        isLink && "transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.1)]",
         className
       )}
     >
@@ -58,7 +63,7 @@ const EventCard = ({
           </span>
         </div>
       </div>
-    </Link>
+    </Wrapper>
   );
 };
 
