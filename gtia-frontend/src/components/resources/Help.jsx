@@ -9,11 +9,11 @@ import { help } from "./resourcesData";
 const Help = () => {
   return (
     <section id="help" className="help w-full scroll-mt-28 bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-8 pb-[104px] md:px-16">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-8 pb-[104px] md:px-16">
         <ResourceLink
           href={help.oie.href}
           id="visa"
-          className="flex w-full max-w-[1312px] scroll-mt-28 flex-col gap-4 rounded-[16px] border-[1.5px] border-gold px-7 py-5 no-underline lg:flex-row lg:items-center lg:justify-between"
+          className="flex w-full max-w-[1312px] scroll-mt-28 flex-col gap-6 rounded-[16px] border-[1.5px] border-gold px-7 py-5 no-underline lg:flex-row lg:items-center lg:justify-between"
         >
           <span className="w-full shrink-0 font-sans text-small font-bold leading-[18px] tracking-[0.1em] text-gold lg:w-[180px]">
             {help.oie.label}

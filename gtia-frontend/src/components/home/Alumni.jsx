@@ -33,7 +33,7 @@ const Alumni = () => {
           )}
         </div>
 
-        <div className="flex w-full max-w-[760px] flex-col items-center gap-7 border-t border-line pt-5">
+        <div className="flex w-full max-w-[760px] flex-col items-center gap-7 border-t border-line pt-12">
           <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gt-gold">
             OUR SPONSORS
           </span>

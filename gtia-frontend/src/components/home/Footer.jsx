@@ -10,7 +10,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-ink">
+    <footer className="w-full bg-ink text-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-14 px-8 pt-[88px] pb-10 md:px-16">
         <div className="flex flex-col items-start gap-12 lg:flex-row lg:justify-between lg:gap-20">
           <div className="flex w-[min(420px,100%)] min-w-0 shrink-0 flex-col items-start gap-5 text-left">
@@ -33,7 +33,7 @@ const Footer = () => {
             {footerColumns.map((column) => (
               <div
                 key={column.title}
-                className="flex w-[130px] shrink-0 flex-col gap-4"
+                className="flex w-[130px] shrink-0 flex-col gap-6"
               >
                 <span className="font-sans text-label font-bold leading-4 tracking-[0.1em] text-blue">
                   {column.title}
@@ -62,7 +62,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-blue/25 pt-7 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-blue/25 pt-7 sm:flex-row sm:items-center">
           <Link
             to="/"
             className="flex items-center gap-2.5 no-underline"

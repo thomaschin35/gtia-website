@@ -17,7 +17,7 @@ const CareerExtensionHero = () => {
               "linear-gradient(90deg, var(--color-blue-50) 0%, var(--color-blue) 100%)",
           }}
         >
-          <div className="flex w-full max-w-[720px] flex-col items-start gap-4 text-left">
+          <div className="flex w-full max-w-[720px] flex-col items-start gap-6 text-left">
             <div className="flex items-center gap-2.5">
               <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -56,7 +56,7 @@ const CareerExtensionHero = () => {
           </div>
         </div>
 
-        <div className="flex w-full max-w-[1312px] flex-col gap-4 rounded-[16px] border-[1.5px] border-gold px-7 py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex w-full max-w-[1312px] flex-col gap-6 rounded-[16px] border-[1.5px] border-gold px-7 py-5 lg:flex-row lg:items-center lg:justify-between">
           <span className="w-full shrink-0 font-sans text-small font-bold leading-[18px] tracking-[0.1em] text-gold lg:w-[180px]">
             {hero.noteLabel}
           </span>

@@ -38,7 +38,7 @@ const Events = () => {
           className="pointer-events-none absolute top-20 -right-8 z-0 hidden size-[min(600px,55vw)] lg:block"
           aria-hidden="true"
         >
-          <div className="size-full overflow-hidden rounded-full bg-black">
+          <div className="size-full overflow-hidden rounded-full bg-night">
             <img
               src="/assets/images/home/logo.gif"
               alt=""

@@ -12,7 +12,7 @@ const Committees = () => {
   return (
     <section id="committees" className="w-full scroll-mt-28 bg-blue-25">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-8 pt-[72px] pb-24 md:px-16">
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-4">
           <h2 className="m-0 text-center font-sans text-h2 font-bold leading-[44px] text-ink">
             Our Committees
           </h2>
@@ -21,13 +21,13 @@ const Committees = () => {
           </p>
         </div>
 
-        <div className="committee-cards w-full max-w-[1312px]">
-          <div className="committee-cards-row">
+        <div className="flex w-full max-w-[1312px] flex-col items-center gap-6">
+          <div className="flex w-full flex-wrap items-stretch justify-center gap-6 lg:flex-nowrap">
             {firstRow.map((committee) => (
               <CommitteePostcard key={committee.id} committee={committee} />
             ))}
           </div>
-          <div className="committee-cards-row">
+          <div className="flex w-full flex-wrap items-stretch justify-center gap-6 lg:flex-nowrap">
             {secondRow.map((committee) => (
               <CommitteePostcard key={committee.id} committee={committee} />
             ))}

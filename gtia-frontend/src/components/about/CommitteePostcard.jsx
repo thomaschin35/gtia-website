@@ -114,7 +114,7 @@ const CommitteePostcard = ({ committee }) => {
         isFlipped ? "Showing description" : "Flip to read the description"
       }`}
       ariaPressed={isFlipped}
-      className="committee-postcard h-[260px] select-none"
+      className="h-[260px] w-full max-w-[420px] flex-none select-none lg:w-auto lg:min-w-0 lg:flex-1"
       front={<PostcardFront committee={committee} />}
       back={<PostcardBack committee={committee} />}
     />

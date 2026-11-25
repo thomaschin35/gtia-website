@@ -11,12 +11,12 @@ const Mission = () => {
           Our Mission
         </h2>
 
-        <div className="mission-cards w-full max-w-[1312px]">
+        <div className="flex w-full max-w-[1312px] flex-col items-center justify-center gap-6 lg:flex-row lg:items-stretch">
           {missionCards.map((card) => {
             return (
               <article
                 key={card.id}
-                className="flex min-h-[440px] flex-col items-center gap-4 rounded-[40px] bg-white px-7 pt-8 pb-10 shadow-[0_4px_10px_#0000000D]"
+                className="flex min-h-[440px] w-full max-w-[420px] flex-none flex-col items-center gap-6 rounded-[40px] bg-white px-7 pt-8 pb-10 shadow-[0_4px_10px_#0000000D] lg:w-[420px] lg:max-w-full lg:flex-1"
               >
                 <div className="flex size-[88px] shrink-0 items-center justify-center rounded-pill">
                   <img src={card.icon} alt={card.title} className="w-full h-full object-contain" />
@@ -31,7 +31,7 @@ const Mission = () => {
                   </p>
                 </div>
 
-                <div className="flex w-full max-w-[252px] flex-col gap-3">
+                <div className="flex w-full max-w-[252px] flex-col gap-4">
                   {card.description.map((paragraph) => (
                     <p
                       key={paragraph.slice(0, 32)}

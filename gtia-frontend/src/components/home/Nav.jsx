@@ -17,9 +17,9 @@ const Nav = () => {
   const { pathname } = useLocation();
 
   return (
-    <header className="fixed inset-x-0 top-6 z-50 px-4 sm:px-8">
+    <header className="fixed inset-x-0 top-6 z-50 px-6">
       <nav className="mx-auto flex max-w-[1376px] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-[0_12px_32px_#01324B1F] backdrop-blur-md">
-        <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-3 no-underline" aria-label="GTIA home">
+        <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-4 no-underline" aria-label="GTIA home">
           <span className="flex size-[40px] shrink-0 items-center justify-center">
             <img src="/assets/images/gtia-gold-logo.png" alt="GTIA Logo" className="w-full h-full object-contain" />
           </span>
@@ -77,14 +77,14 @@ const Nav = () => {
 
       {/* Mobile menu panel */}
       {open && (
-        <div className="mx-auto mt-3 max-w-[1376px] rounded-[28px] border border-line bg-white/95 p-4 shadow-[0_12px_32px_#01324B1F] backdrop-blur-md md:hidden">
+        <div className="mx-auto mt-4 max-w-[1376px] rounded-[28px] border border-line bg-white/95 p-6 shadow-[0_12px_32px_#01324B1F] backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-2xl px-4 py-3 font-sans text-[15px] font-semibold tracking-[0.06em] text-ink no-underline hover:bg-blue-25"
+                className="rounded-2xl px-6 py-4 font-sans text-[15px] font-semibold tracking-[0.06em] text-ink no-underline hover:bg-blue-25"
               >
                 {item.name}
               </Link>
@@ -92,7 +92,7 @@ const Nav = () => {
             <Link
               to="/resources#join"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-pill bg-ink px-4 py-3 text-center font-sans text-[15px] font-semibold tracking-[0.06em] text-white no-underline"
+              className="mt-1 rounded-pill bg-ink px-6 py-4 text-center font-sans text-[15px] font-semibold tracking-[0.06em] text-white no-underline"
             >
               JOIN US
             </Link>

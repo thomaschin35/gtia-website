@@ -1,9 +1,3 @@
-/* Declare layer order up front so Bootstrap (imported into the `bootstrap`
-   layer in global.scss) sits above Tailwind's preflight/base but below
-   Tailwind utilities. Result: existing Bootstrap pages are unaffected, while
-   Tailwind utilities always win over Bootstrap. */
-@layer theme, base, bootstrap, components, utilities;
-
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -103,4 +97,29 @@
   --text-label: 13px;
 
   --radius-pill: 999px;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    line-height: 1.4;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
 }

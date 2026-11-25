@@ -9,7 +9,7 @@ const ImagePlaceholder = ({ label, className }) => (
     role="img"
     aria-label={`${label} (placeholder)`}
     className={cn(
-      "flex size-full items-center justify-center border-2 border-dashed border-ink/25 p-4 text-center",
+      "flex size-full items-center justify-center border-2 border-dashed border-ink/25 p-6 text-center",
       className
     )}
   >

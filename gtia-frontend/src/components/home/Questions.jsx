@@ -58,7 +58,7 @@ const Questions = () => {
               <Link
                 key={topic.id}
                 to={topic.href}
-                className="flex items-center justify-between gap-4 rounded-[16px] bg-white px-[26px] py-5 no-underline transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.08)]"
+                className="flex items-center justify-between gap-6 rounded-[16px] bg-white px-[26px] py-5 no-underline transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.08)]"
               >
                 <span className="font-sans text-[17px] font-semibold leading-[22px] text-ink">
                   {topic.label}

@@ -10,7 +10,7 @@ const Career = () => {
     <section id="career" className="career w-full scroll-mt-28 bg-blue-25">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-8 pt-[72px] pb-[96px] md:px-16">
         <div className="flex w-full max-w-[1312px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <div className="flex w-full max-w-[560px] shrink-0 flex-col items-start gap-4 text-left">
+          <div className="flex w-full max-w-[560px] shrink-0 flex-col items-start gap-6 text-left">
             <div className="flex items-center gap-2.5">
               <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -32,7 +32,7 @@ const Career = () => {
               key={card.id}
               className="flex min-h-[280px] w-full flex-col justify-between gap-7 rounded-[28px] bg-white px-9 pt-9 pb-8"
             >
-              <div className="flex max-w-[480px] flex-col gap-3">
+              <div className="flex max-w-[480px] flex-col gap-4">
                 <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.1em] text-gold">
                   {card.overline}
                 </span>
@@ -63,7 +63,7 @@ const Career = () => {
             <ResourceLink
               key={door.title}
               href={door.href}
-              className="flex w-full items-center justify-between gap-3 no-underline transition-opacity hover:opacity-70 lg:w-[405px]"
+              className="flex w-full items-center justify-between gap-4 no-underline transition-opacity hover:opacity-70 lg:w-[405px]"
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.1em] text-gold">
@@ -80,7 +80,7 @@ const Career = () => {
 
         <ResourceLink
           href={careerHub.more.href}
-          className="flex w-full max-w-[1312px] flex-col items-start justify-between gap-4 rounded-[16px] bg-ink px-7 py-[22px] no-underline transition-opacity hover:opacity-95 sm:flex-row sm:items-center"
+          className="flex w-full max-w-[1312px] flex-col items-start justify-between gap-6 rounded-[16px] bg-ink px-7 py-[22px] no-underline transition-opacity hover:opacity-95 sm:flex-row sm:items-center"
         >
           <span className="max-w-[640px] font-sans text-[16px] font-normal leading-6 text-blue-100">
             {careerHub.more.body}

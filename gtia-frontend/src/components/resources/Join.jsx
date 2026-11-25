@@ -10,7 +10,7 @@ const Join = () => {
     <section id="join" className="join w-full scroll-mt-28 bg-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-8 pt-[72px] pb-[96px] md:px-16">
         <div className="flex w-full max-w-[1312px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <div className="flex w-full max-w-[640px] shrink-0 flex-col items-start gap-4 text-left">
+          <div className="flex w-full max-w-[640px] shrink-0 flex-col items-start gap-6 text-left">
             <div className="flex items-center gap-2.5">
               <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -30,7 +30,7 @@ const Join = () => {
           {join.steps.map((step) => (
             <article
               key={step.number}
-              className="flex w-full flex-col gap-4 rounded-[28px] bg-blue-25 p-8 lg:w-[421px]"
+              className="flex w-full flex-col gap-6 rounded-[28px] bg-blue-25 p-8 lg:w-[421px]"
             >
               <span className="font-sans text-[42px] font-bold leading-[44px] tracking-[-0.03em] text-gold">
                 {step.number}

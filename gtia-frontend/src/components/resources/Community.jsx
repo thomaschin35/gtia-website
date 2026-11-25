@@ -12,7 +12,7 @@ const Community = () => {
   return (
     <section id="community" className="community w-full scroll-mt-28 bg-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-8 pt-[72px] pb-[96px] md:px-16">
-        <div className="flex w-full max-w-[1312px] flex-col items-start gap-4 text-left">
+        <div className="flex w-full max-w-[1312px] flex-col items-start gap-6 text-left">
           <div className="flex items-center gap-2.5">
             <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
             <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -37,7 +37,7 @@ const Community = () => {
               alt={community.postcard.imageAlt}
               className="h-[220px] w-full object-cover"
             />
-            <div className="flex flex-col gap-3 p-8">
+            <div className="flex flex-col gap-4 p-8">
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.1em] text-gold">
                 {community.postcard.overline}
               </span>
@@ -69,10 +69,10 @@ const Community = () => {
                       key={card.title}
                       href={card.href}
                       className={`${cardShell} ${
-                        ink ? "bg-ink" : "community-card-light bg-white"
+                        ink ? "bg-ink" : "border border-line bg-white"
                       }`}
                     >
-                      <span className="flex max-w-[580px] flex-col gap-3">
+                      <span className="flex max-w-[580px] flex-col gap-4">
                         <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.1em] text-gold">
                           {card.overline}
                         </span>

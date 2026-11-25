@@ -46,7 +46,7 @@ const ResourcesHero = () => {
               "linear-gradient(90deg, var(--color-blue-50) 0%, var(--color-blue) 100%)",
           }}
         >
-          <div className="flex w-full max-w-[720px] flex-col items-start gap-4 text-left">
+          <div className="flex w-full max-w-[720px] flex-col items-start gap-6 text-left">
             <div className="flex items-center gap-2.5">
               <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -70,7 +70,7 @@ const ResourcesHero = () => {
             to={jumpLinks.featured.href}
             className="flex min-h-[280px] w-full shrink-0 flex-col justify-between gap-7 rounded-[28px] bg-ink px-10 py-9 no-underline transition-transform hover:scale-[1.01] lg:w-[640px]"
           >
-            <div className="flex w-full max-w-[480px] flex-col gap-3">
+            <div className="flex w-full max-w-[480px] flex-col gap-4">
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-gold">
                 {jumpLinks.featured.overline}
               </span>
@@ -89,12 +89,12 @@ const ResourcesHero = () => {
             </span>
           </Link>
 
-          <div className="flex w-full flex-col justify-between gap-4 lg:w-[648px]">
+          <div className="flex w-full flex-col justify-between gap-6 lg:w-[648px]">
             {jumpLinks.stack.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className="flex items-center justify-between gap-4 rounded-[16px] bg-blue-25 px-7 py-[22px] no-underline transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.08)]"
+                className="flex items-center justify-between gap-6 rounded-[16px] bg-blue-25 px-7 py-[22px] no-underline transition-shadow hover:shadow-[0_8px_24px_rgba(1,50,75,0.08)]"
               >
                 <span className="flex min-w-0 items-center gap-[18px]">
                   <span className="w-9 shrink-0 font-sans text-small font-semibold leading-[18px] tracking-[0.08em] text-gold">

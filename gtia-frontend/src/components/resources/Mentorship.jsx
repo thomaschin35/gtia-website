@@ -13,7 +13,7 @@ const Mentorship = () => {
       className="mentorship w-full scroll-mt-28 bg-blue-25"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-8 pt-[72px] pb-[96px] md:px-16">
-        <div className="flex w-full max-w-[1312px] flex-col items-start gap-4 text-left">
+        <div className="flex w-full max-w-[1312px] flex-col items-start gap-6 text-left">
           <div className="flex items-center gap-2.5">
             <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
             <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.14em] text-ink-soft">
@@ -35,7 +35,7 @@ const Mentorship = () => {
             className="h-[280px] w-full shrink-0 object-cover object-[40%_30%] lg:w-[320px]"
           />
           <div className="flex flex-1 flex-col gap-8 p-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-8">
-            <div className="flex max-w-[560px] flex-col gap-3">
+            <div className="flex max-w-[560px] flex-col gap-4">
               <span className="font-sans text-small font-semibold leading-[18px] tracking-[0.1em] text-gold">
                 {mentorship.overline}
               </span>

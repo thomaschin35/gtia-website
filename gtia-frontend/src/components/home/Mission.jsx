@@ -20,7 +20,7 @@ const Mission = () => {
 
           <Link
             to="/about"
-            className="inline-flex items-center gap-3 font-sans text-[16px] font-semibold leading-[20px] tracking-[0.06em] text-ink no-underline transition-opacity hover:opacity-70"
+            className="inline-flex items-center gap-4 font-sans text-[16px] font-semibold leading-[20px] tracking-[0.06em] text-ink no-underline transition-opacity hover:opacity-70"
           >
             ABOUT US
             <svg

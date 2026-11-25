@@ -48,7 +48,7 @@ const EventCard = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 p-6">
+      <div className="flex flex-col gap-4 p-6">
         <span className="font-sans text-[12px] font-semibold leading-4 tracking-[0.1em] text-gt-gold">
           {category}
         </span>
