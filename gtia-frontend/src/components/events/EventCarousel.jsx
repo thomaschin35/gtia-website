@@ -116,8 +116,8 @@ function Arrow({ direction, disabled, onClick }) {
       disabled={disabled}
       aria-label={isPrev ? "Previous events" : "Next events"}
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-pill border transition-opacity",
-        isPrev ? "border-line bg-white" : "border-ink bg-ink",
+        "flex size-11 shrink-0 items-center justify-center rounded-pill border border-line transition-opacity",
+        isPrev ? "bg-white" : "bg-ink",
         disabled && "cursor-not-allowed opacity-40"
       )}
     >
