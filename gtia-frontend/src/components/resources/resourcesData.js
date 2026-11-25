@@ -184,7 +184,7 @@ export const careerExtension = {
         label: "CAREER CENTER",
         title: "International student career page",
         body: "Advisors, fairs, and search skills. Book counseling from CareerBuzz.",
-        href: "https://career.gatech.edu/international-students-cpt-opt/",
+        href: "https://career.gatech.edu/register-internships/international-students/",
       },
       {
         label: "CAREERBUZZ",
