@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { careerExtension } from "./resourcesData";
 
@@ -46,7 +46,7 @@ const CareerOfficialDoors = () => {
                   {row.body}
                 </span>
               </span>
-              <GoldArrow size={16} />
+              <ArrowIcon size={16} />
             </ResourceLink>
           ))}
         </div>

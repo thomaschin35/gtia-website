@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { community } from "./resourcesData";
 
@@ -51,7 +51,7 @@ const Community = () => {
                 <span className="font-sans text-small font-semibold leading-[18px] text-gold">
                   {community.postcard.cta}
                 </span>
-                <GoldArrow size={16} />
+                <ArrowIcon size={16} />
               </span>
             </div>
           </ResourceLink>
@@ -95,7 +95,7 @@ const Community = () => {
                         <span className="font-sans text-small font-semibold leading-[18px] text-gold">
                           {card.cta}
                         </span>
-                        <GoldArrow size={16} />
+                        <ArrowIcon size={16} />
                       </span>
                     </ResourceLink>
                   );

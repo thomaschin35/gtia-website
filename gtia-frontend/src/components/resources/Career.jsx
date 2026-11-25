@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { careerHub } from "./resourcesData";
 
@@ -52,7 +52,7 @@ const Career = () => {
                 >
                   {card.cta}
                 </span>
-                <GoldArrow size={16} />
+                <ArrowIcon size={16} />
               </ResourceLink>
             </article>
           ))}
@@ -73,7 +73,7 @@ const Career = () => {
                   {door.title}
                 </span>
               </span>
-              <GoldArrow size={18} />
+              <ArrowIcon size={18} />
             </ResourceLink>
           ))}
         </div>
@@ -89,7 +89,7 @@ const Career = () => {
             <span className="font-sans text-[15px] font-semibold leading-[18px] tracking-[0.04em] text-white">
               {careerHub.more.cta}
             </span>
-            <GoldArrow size={18} />
+            <ArrowIcon size={18} />
           </span>
         </ResourceLink>
       </div>

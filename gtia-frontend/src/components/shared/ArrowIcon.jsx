@@ -1,4 +1,5 @@
-const GoldArrow = ({ size = 18 }) => (
+/** The gold arrow used on buttons and link cards. */
+const ArrowIcon = ({ size = 18 }) => (
   <svg
     width={size}
     height={size}
@@ -17,4 +18,4 @@ const GoldArrow = ({ size = 18 }) => (
   </svg>
 );
 
-export default GoldArrow;
+export default ArrowIcon;

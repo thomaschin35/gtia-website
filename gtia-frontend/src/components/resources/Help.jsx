@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { help } from "./resourcesData";
 
@@ -25,7 +25,7 @@ const Help = () => {
             <span className="font-sans text-[15px] font-semibold leading-[18px] tracking-[0.04em] text-ink">
               {help.oie.cta}
             </span>
-            <GoldArrow size={18} />
+            <ArrowIcon size={18} />
           </span>
         </ResourceLink>
 
@@ -54,7 +54,7 @@ const Help = () => {
             <span className="font-sans text-[16px] font-semibold leading-5 tracking-[0.03em] text-white">
               {help.ask.cta}
             </span>
-            <GoldArrow size={18} />
+            <ArrowIcon size={18} />
           </ResourceLink>
         </div>
       </div>

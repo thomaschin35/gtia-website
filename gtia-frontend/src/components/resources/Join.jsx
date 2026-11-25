@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { join } from "./resourcesData";
 
@@ -53,7 +53,7 @@ const Join = () => {
             <span className="font-sans text-[16px] font-semibold leading-5 tracking-[0.04em] text-white">
               {join.cta}
             </span>
-            <GoldArrow size={18} />
+            <ArrowIcon size={18} />
           </ResourceLink>
         </div>
       </div>

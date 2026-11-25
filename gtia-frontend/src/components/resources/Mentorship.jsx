@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { mentorship } from "./resourcesData";
 
@@ -53,7 +53,7 @@ const Mentorship = () => {
               <span className="whitespace-nowrap font-sans text-[15px] font-semibold leading-[18px] tracking-[0.04em] text-white">
                 {mentorship.cta}
               </span>
-              <GoldArrow size={16} />
+              <ArrowIcon size={16} />
             </ResourceLink>
           </div>
         </div>

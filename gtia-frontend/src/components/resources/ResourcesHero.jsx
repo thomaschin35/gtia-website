@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 
 const jumpLinks = {
   featured: {
@@ -85,7 +85,7 @@ const ResourcesHero = () => {
               <span className="font-sans text-[16px] font-semibold leading-5 tracking-[0.04em] text-white">
                 {jumpLinks.featured.cta}
               </span>
-              <GoldArrow size={18} />
+              <ArrowIcon size={18} />
             </span>
           </Link>
 
@@ -109,7 +109,7 @@ const ResourcesHero = () => {
                     </span>
                   </span>
                 </span>
-                <GoldArrow size={20} />
+                <ArrowIcon size={20} />
               </Link>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import GoldArrow from "./GoldArrow";
+import ArrowIcon from "../shared/ArrowIcon";
 import ResourceLink from "./ResourceLink";
 import { careerExtension } from "./resourcesData";
 
@@ -48,7 +48,7 @@ const CareerPractice = () => {
             <span className="font-sans text-[16px] font-semibold leading-5 tracking-[0.04em] text-gold">
               {practice.workshops.cta}
             </span>
-            <GoldArrow size={16} />
+            <ArrowIcon size={16} />
           </span>
         </ResourceLink>
 
@@ -74,7 +74,7 @@ const CareerPractice = () => {
                 <span className="font-sans text-small font-semibold leading-[18px] text-ink">
                   {card.cta}
                 </span>
-                <GoldArrow size={16} />
+                <ArrowIcon size={16} />
               </span>
             </ResourceLink>
           ))}
