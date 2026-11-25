@@ -38,7 +38,6 @@ export default function CardFlip({
       onKeyDown={onKeyDown}
       className={cn(
         "group relative h-[320px] cursor-pointer [perspective:2000px]",
-        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
         className
       )}
     >

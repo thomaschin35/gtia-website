@@ -13,7 +13,7 @@ const ImagePlaceholder = ({ label, className }) => (
       className
     )}
   >
-    <span className="font-sans text-small font-semibold leading-5 tracking-[0.06em] text-ink/70">
+    <span className="text-small font-semibold tracking-nav text-ink/70">
       {label}
       <br />
       <span className="font-normal tracking-normal">Photo coming soon</span>
