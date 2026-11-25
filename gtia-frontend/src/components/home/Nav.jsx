@@ -19,7 +19,7 @@ const Nav = () => {
   return (
     <header className="fixed inset-x-0 top-6 z-50 px-4 sm:px-8">
       <nav className="mx-auto flex max-w-[1376px] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-[0_12px_32px_#01324B1F] backdrop-blur-md">
-        <Link to="/#hero" className="flex items-center gap-3 no-underline" aria-label="GTIA home">
+        <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-3 no-underline" aria-label="GTIA home">
           <span className="flex size-[40px] shrink-0 items-center justify-center">
             <img src="/assets/images/gtia-gold-logo.png" alt="GTIA Logo" className="w-full h-full object-contain" />
           </span>
