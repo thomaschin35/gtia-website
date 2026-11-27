@@ -27,10 +27,12 @@ const Nav = () => {
   }, []);
 
   return (
+    // The header lets taps through to the page: the closed phone menu is hidden
+    // but still takes up space, so only the bar and the menu themselves catch them.
     <header
-      className={`fixed inset-x-0 top-6 z-50 px-6 ${intro ? "animate-nav-in" : ""}`}
+      className={`pointer-events-none fixed inset-x-0 top-6 z-50 px-6 ${intro ? "animate-nav-in" : ""}`}
     >
-      <nav className="mx-auto flex max-w-[calc(var(--container-page)-4rem)] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-float backdrop-blur-md">
+      <nav className="pointer-events-auto mx-auto flex max-w-[calc(var(--container-page)-4rem)] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-float backdrop-blur-md">
         <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-4 no-underline" aria-label="GTIA home">
           <span className="flex size-[40px] shrink-0 items-center justify-center">
             <img src="/assets/images/gtia-gold-logo.png" alt="GTIA Logo" className="w-full h-full object-contain" />
@@ -90,7 +92,7 @@ const Nav = () => {
       {/* Mobile menu panel. Always rendered so it can fade and slide; while
           closed it is `invisible`, which also takes it out of the tab order. */}
       <div
-        className={`mx-auto mt-4 max-w-[calc(var(--container-page)-4rem)] rounded-panel border border-line bg-white/95 p-6 shadow-float backdrop-blur-md transition-[opacity,translate,visibility] md:hidden ${
+        className={`pointer-events-auto mx-auto mt-4 max-w-[calc(var(--container-page)-4rem)] rounded-panel border border-line bg-white/95 p-6 shadow-float backdrop-blur-md transition-[opacity,translate,visibility] md:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
