@@ -20,7 +20,7 @@ The site is styled with Tailwind only. Bootstrap's stylesheet was removed becaus
 | `line` | `#DDE8EF` | Borders and dividers |
 | `night` | `#252829` | The Events logo disc |
 | `grey` | `#A9B1B5` | Decorative marks only; too light for text |
-| `tint-*` | | Committee postcard fronts |
+| `tint-*` | | Committee panels while their photos load |
 
 Bright gold on white has a contrast of about 2:1, which is hard to read at label sizes. `gold-text` is about 5.7:1. To go back to bright gold everywhere, set `--color-gold-text` to `#CBAC4D`.
 
@@ -72,4 +72,4 @@ Add it to `tailwind.css`. If it is a text size, radius, shadow, spacing, trackin
 
 ## Deliberate one-offs
 
-The nav wordmark size, the postcard stamp's tiny corners, the testimonial avatar gradient, and individual column widths and card heights.
+The nav wordmark size, the testimonial avatar gradient, and individual column widths and card heights.
