@@ -20,21 +20,24 @@ const Hero = () => {
       <div className="page-container relative flex min-h-[760px] items-center pt-nav pb-28">
         {/* Fixed-width copy column — forces headline wrap like Paper (560px) */}
         <div className="relative z-10 box-border flex w-[min(560px,100%)] min-w-0 shrink-0 flex-col items-start gap-8 text-left">
-          <Eyebrow>GEORGIA TECH</Eyebrow>
+          <Eyebrow data-reveal>GEORGIA TECH</Eyebrow>
 
-          <h1 className="m-0 w-full break-words text-display font-bold text-ink">
+          <h1
+            data-reveal
+            className="m-0 w-full break-words text-display font-bold text-ink"
+          >
             International Ambassadors at Georgia Tech
           </h1>
 
-          <p className="m-0 w-full max-w-[440px] text-body text-ink-soft">
+          <p
+            data-reveal
+            className="m-0 w-full max-w-[440px] text-body text-ink-soft"
+          >
             A student community connecting cultures, celebrating diversity, and
             building a global home on campus.
           </p>
 
-          <Link
-            to="/about"
-            className={buttonClass()}
-          >
+          <Link to="/about" className={buttonClass()} data-reveal>
             LEARN MORE
             <ArrowIcon />
           </Link>
@@ -42,6 +45,7 @@ const Hero = () => {
 
         {/* Pinned to the right; oversized so it bleeds off the top/right edge */}
         <div
+          data-reveal="scale"
           role="img"
           aria-label="Illustrated globe representing GTIA's international community"
           className="pointer-events-none absolute -top-24 -right-20 size-[min(920px,78vw)] lg:size-[850px]"

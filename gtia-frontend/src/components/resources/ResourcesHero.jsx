@@ -42,14 +42,17 @@ const ResourcesHero = () => {
       <div className="page-container flex flex-col gap-7 pt-nav pb-10">
         <div className="w-full rounded-panel bg-banner px-8 py-10 md:px-16">
           <div className="flex w-full max-w-[720px] flex-col items-start gap-6 text-left">
-            <Eyebrow>RESOURCES</Eyebrow>
-            <p className="m-0 text-h3 font-medium text-ink-soft">
+            <Eyebrow data-reveal>RESOURCES</Eyebrow>
+            <p data-reveal className="m-0 text-h3 font-medium text-ink-soft">
               For international students
             </p>
-            <h1 className="m-0 w-full break-words text-display font-bold text-ink">
+            <h1
+              data-reveal
+              className="m-0 w-full break-words text-display font-bold text-ink"
+            >
               START HERE.
             </h1>
-            <p className="m-0 text-body text-ink-soft">
+            <p data-reveal className="m-0 text-body text-ink-soft">
               Pick a path — or skip to the section you need.
             </p>
           </div>
@@ -58,7 +61,8 @@ const ResourcesHero = () => {
         <div className="flex w-full flex-col gap-6 lg:flex-row">
           <Link
             to={jumpLinks.featured.href}
-            className="flex min-h-[280px] w-full flex-col justify-between gap-7 rounded-panel bg-ink px-10 py-9 no-underline transition-transform hover:scale-[1.01]"
+            data-reveal
+            className="group hover-lift flex min-h-[280px] w-full flex-col justify-between gap-7 rounded-panel bg-ink px-10 py-9 no-underline"
           >
             <div className="flex w-full max-w-[480px] flex-col gap-4">
               <Eyebrow variant="card" onDark>
@@ -84,7 +88,8 @@ const ResourcesHero = () => {
               <Link
                 key={item.href}
                 to={item.href}
-                className="flex items-center justify-between gap-6 rounded-card bg-blue-25 px-7 py-5 no-underline transition-shadow hover:shadow-lift"
+                data-reveal
+                className="group hover-lift flex items-center justify-between gap-6 rounded-card bg-blue-25 px-7 py-5 no-underline"
               >
                 <span className="flex min-w-0 items-center gap-[18px]">
                   <span className="w-9 shrink-0 text-small font-semibold tracking-label text-gold-text">

@@ -36,9 +36,12 @@ const SectionHeading = ({
     >
       <div className={cn(stack, split && "max-w-[640px]")}>
         {eyebrow && (
-          <Eyebrow variant={centered ? "centered" : "section"}>{eyebrow}</Eyebrow>
+          <Eyebrow variant={centered ? "centered" : "section"} data-reveal>
+            {eyebrow}
+          </Eyebrow>
         )}
         <Heading
+          data-reveal
           className={cn(
             "m-0 break-words font-bold text-ink",
             size === "h1" ? "text-h1" : "text-h2"
@@ -49,6 +52,7 @@ const SectionHeading = ({
       </div>
       {body && (
         <p
+          data-reveal
           className={cn(
             "m-0 text-body text-ink-soft",
             split ? "max-w-[480px]" : "max-w-[640px]",

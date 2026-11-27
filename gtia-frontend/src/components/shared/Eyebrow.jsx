@@ -10,7 +10,7 @@ const variants = {
 };
 
 /** The small uppercase label that introduces a section or card. */
-const Eyebrow = ({ variant = "section", onDark = false, className, children }) => (
+const Eyebrow = ({ variant = "section", onDark = false, className, children, ...props }) => (
   <span
     className={cn(
       "flex items-center gap-2.5 text-small font-semibold uppercase",
@@ -18,9 +18,11 @@ const Eyebrow = ({ variant = "section", onDark = false, className, children }) =
       onDark && "text-gold",
       className
     )}
+    {...props}
   >
     {variant === "section" && (
-      <span className="h-0.5 w-7 shrink-0 bg-gold" aria-hidden="true" />
+      // data-rule: draws itself in when the eyebrow is revealed (tailwind.css)
+      <span className="h-0.5 w-7 shrink-0 bg-gold" data-rule aria-hidden="true" />
     )}
     {children}
   </span>

@@ -18,6 +18,7 @@ const EventCard = ({
   image,
   href,
   className,
+  ...props
 }) => {
   const isLink = Boolean(href) && href !== "#";
   const Wrapper = isLink ? Link : "article";
@@ -25,9 +26,10 @@ const EventCard = ({
   return (
     <Wrapper
       {...(isLink ? { to: href } : {})}
+      {...props}
       className={cn(
         "flex w-[min(400px,100%)] shrink-0 flex-col overflow-hidden rounded-card border border-line bg-white no-underline",
-        isLink && "transition-shadow hover:shadow-lift",
+        isLink && "group hover-lift",
         className
       )}
     >
@@ -36,7 +38,7 @@ const EventCard = ({
           <img
             src={image}
             alt=""
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
         <div className="relative z-10 flex flex-col items-center rounded-chip bg-white px-3.5 py-2">

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollBehavior } from "../lib/motion";
 import { Nav, Footer } from "../components/home";
 import {
   CareerExtensionHero,
@@ -15,7 +16,7 @@ const CareerResources = () => {
     const id = hash.replace("#", "");
     const scroll = () => {
       document.getElementById(id)?.scrollIntoView({
-        behavior: "smooth",
+        behavior: scrollBehavior(),
         block: "start",
       });
     };

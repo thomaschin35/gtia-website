@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { buttonClass } from "../shared/buttonClass";
 
@@ -13,12 +13,23 @@ const isNavActive = (pathname, href) => {
   return pathname === itemPath || pathname.startsWith(`${itemPath}/`);
 };
 
+// The nav drops in once, on the first page load. Every page renders its own
+// nav, so without this it would replay on each click.
+let introPlayed = false;
+
 const Nav = () => {
   const [open, setOpen] = useState(false);
+  const [intro] = useState(() => !introPlayed);
   const { pathname } = useLocation();
 
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-6 z-50 px-6">
+    <header
+      className={`fixed inset-x-0 top-6 z-50 px-6 ${intro ? "animate-nav-in" : ""}`}
+    >
       <nav className="mx-auto flex max-w-[calc(var(--container-page)-4rem)] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-float backdrop-blur-md">
         <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-4 no-underline" aria-label="GTIA home">
           <span className="flex size-[40px] shrink-0 items-center justify-center">
@@ -35,7 +46,7 @@ const Nav = () => {
             <Link
               key={item.name}
               to={item.href}
-              className={`text-ui font-semibold tracking-nav no-underline transition-opacity hover:opacity-70 ${
+              className={`relative text-ui font-semibold tracking-nav no-underline after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:content-[''] hover:after:scale-x-100 ${
                 isNavActive(pathname, item.href) ? "text-gold-text" : "text-ink"
               }`}
             >
@@ -76,30 +87,33 @@ const Nav = () => {
         </button>
       </nav>
 
-      {/* Mobile menu panel */}
-      {open && (
-        <div className="mx-auto mt-4 max-w-[calc(var(--container-page)-4rem)] rounded-panel border border-line bg-white/95 p-6 shadow-float backdrop-blur-md md:hidden">
-          <div className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-card px-6 py-4 text-ui font-semibold tracking-nav text-ink no-underline hover:bg-blue-25"
-              >
-                {item.name}
-              </Link>
-            ))}
+      {/* Mobile menu panel. Always rendered so it can fade and slide; while
+          closed it is `invisible`, which also takes it out of the tab order. */}
+      <div
+        className={`mx-auto mt-4 max-w-[calc(var(--container-page)-4rem)] rounded-panel border border-line bg-white/95 p-6 shadow-float backdrop-blur-md transition-[opacity,translate,visibility] md:hidden ${
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col gap-1">
+          {navItems.map((item) => (
             <Link
-              to="/resources#join"
+              key={item.name}
+              to={item.href}
               onClick={() => setOpen(false)}
-              className={buttonClass({ size: "sm", className: "mt-1 w-full py-4" })}
+              className="rounded-card px-6 py-4 text-ui font-semibold tracking-nav text-ink no-underline hover:bg-blue-25"
             >
-              JOIN US
+              {item.name}
             </Link>
-          </div>
+          ))}
+          <Link
+            to="/resources#join"
+            onClick={() => setOpen(false)}
+            className={buttonClass({ size: "sm", className: "mt-1 w-full py-4" })}
+          >
+            JOIN US
+          </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 };

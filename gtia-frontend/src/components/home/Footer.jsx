@@ -14,7 +14,10 @@ const Footer = () => {
     <footer className="w-full bg-ink text-white">
       <div className="page-container flex flex-col gap-14 pt-section pb-10">
         <div className="flex flex-col items-start gap-12 lg:flex-row lg:justify-between lg:gap-20">
-          <div className="flex w-[min(420px,100%)] min-w-0 shrink-0 flex-col items-start gap-5 text-left">
+          <div
+            data-reveal
+            className="flex w-[min(420px,100%)] min-w-0 shrink-0 flex-col items-start gap-5 text-left"
+          >
             <h2 className="m-0 text-h2 font-bold text-white">
               Have any questions? We're here to help.
             </h2>
@@ -30,7 +33,10 @@ const Footer = () => {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-start gap-x-[72px] gap-y-8 pt-1.5">
+          <div
+            data-reveal
+            className="flex flex-wrap items-start gap-x-[72px] gap-y-8 pt-1.5"
+          >
             {footerColumns.map((column) => (
               <div
                 key={column.title}

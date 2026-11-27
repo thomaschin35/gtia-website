@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const button = cva(
-  "inline-flex w-fit items-center justify-center gap-2.5 rounded-pill font-semibold no-underline transition-transform hover:scale-[1.03]",
+  "group inline-flex w-fit items-center justify-center gap-2.5 rounded-pill font-semibold no-underline transition-[scale,box-shadow] hover:scale-[1.03] hover:shadow-lift active:scale-[0.98]",
   {
     variants: {
       variant: {

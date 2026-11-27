@@ -29,6 +29,7 @@ const Questions = () => {
             <a
               href="mailto:info@gtiambassadors.com"
               className={buttonClass()}
+              data-reveal
             >
               Ask us anything
               <ArrowIcon />
@@ -40,7 +41,8 @@ const Questions = () => {
               <Link
                 key={topic.id}
                 to={topic.href}
-                className="flex items-center justify-between gap-6 rounded-card bg-white px-6 py-5 no-underline transition-shadow hover:shadow-lift"
+                data-reveal
+                className="group hover-lift flex items-center justify-between gap-6 rounded-card bg-white px-6 py-5 no-underline"
               >
                 <span className="text-item font-semibold text-ink">
                   {topic.label}

@@ -22,7 +22,7 @@ const NotFound = () => {
             body="The link may be old or mistyped. Head back home, or use the menu above to find what you need."
             bodyClassName="max-w-[480px]"
           />
-          <Link to="/" className={buttonClass()}>
+          <Link to="/" className={buttonClass()} data-reveal>
             BACK TO HOME
           </Link>
         </div>

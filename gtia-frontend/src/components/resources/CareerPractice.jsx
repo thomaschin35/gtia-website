@@ -23,7 +23,8 @@ const CareerPractice = () => {
         <ResourceLink
           href={practice.workshops.href}
           id="workshops"
-          className="flex min-h-[220px] w-full scroll-mt-28 flex-col justify-between gap-7 rounded-panel bg-ink px-10 py-9 no-underline"
+          data-reveal
+          className="group hover-lift flex min-h-[220px] w-full scroll-mt-28 flex-col justify-between gap-7 rounded-panel bg-ink px-10 py-9 no-underline"
         >
           <span className="flex max-w-[720px] flex-col gap-4">
             <Eyebrow variant="card" onDark>
@@ -49,7 +50,8 @@ const CareerPractice = () => {
             <ResourceLink
               key={card.title}
               href={card.href}
-              className="flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel bg-blue-25 px-9 pt-9 pb-8 no-underline"
+              data-reveal
+              className="group hover-lift flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel bg-blue-25 px-9 pt-9 pb-8 no-underline"
             >
               <span className="flex max-w-[520px] flex-col gap-4">
                 <Eyebrow variant="card">{card.overline}</Eyebrow>

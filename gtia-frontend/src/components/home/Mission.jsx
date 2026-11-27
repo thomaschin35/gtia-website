@@ -11,15 +11,19 @@ const Mission = () => {
       <div className="page-container flex flex-col items-stretch gap-12 py-section lg:flex-row lg:items-center lg:justify-between lg:gap-[72px]">
         {/* Fixed 620px column — Paper bound so the headline wraps */}
         <div className="box-border flex w-[min(620px,100%)] max-w-[620px] min-w-0 shrink-0 flex-col items-start gap-7 text-left">
-          <Eyebrow>OUR MISSION</Eyebrow>
+          <Eyebrow data-reveal>OUR MISSION</Eyebrow>
 
-          <h2 className="m-0 w-full break-words text-h1 font-bold text-ink">
+          <h2
+            data-reveal
+            className="m-0 w-full break-words text-h1 font-bold text-ink"
+          >
             Bringing Georgia Tech to the world, and the world to Georgia&nbsp;Tech.
           </h2>
 
           <Link
             to="/about"
-            className="inline-flex items-center gap-3 text-copy font-semibold tracking-nav text-ink no-underline transition-opacity hover:opacity-70"
+            data-reveal
+            className="group inline-flex items-center gap-3 text-copy font-semibold tracking-nav text-ink no-underline transition-opacity hover:opacity-70"
           >
             ABOUT US
             <svg
@@ -28,7 +32,7 @@ const Mission = () => {
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              className="shrink-0"
+              className="shrink-0 transition-transform group-hover:translate-x-1"
             >
               <circle
                 cx="12"
@@ -49,6 +53,7 @@ const Mission = () => {
         </div>
 
         <img
+            data-reveal="scale"
             src="/assets/images/events/night-market.jpg"
             alt="Night Market"
             className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:ml-auto lg:h-[380px] lg:w-[620px] lg:max-w-[620px]"

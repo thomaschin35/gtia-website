@@ -53,7 +53,9 @@ const Testimonials = () => {
   return (
     <section className="w-full bg-white">
       <div className="page-container flex flex-col items-center gap-9 py-section">
-        <Eyebrow variant="centered">WHAT THEY SAY</Eyebrow>
+        <Eyebrow variant="centered" data-reveal>
+          WHAT THEY SAY
+        </Eyebrow>
 
         <svg
           width="46"
@@ -63,6 +65,7 @@ const Testimonials = () => {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
           className="shrink-0"
+          data-reveal
         >
           <path
             d="M0 38V22C0 9.85 7.4 1.6 19 0l2.4 7.2C14.6 9 11 13 11 18h7v20H0zm27 0V22C27 9.85 34.4 1.6 46 0l2.4 7.2C41.6 9 38 13 38 18h7v20H27z"
@@ -70,7 +73,11 @@ const Testimonials = () => {
           />
         </svg>
 
-        <div ref={sliderRef} className="keen-slider w-full max-w-[820px]">
+        <div
+          ref={sliderRef}
+          data-reveal
+          className="keen-slider w-full max-w-[820px]"
+        >
           {testimonials.map((item) => (
             <div
               key={item.id}

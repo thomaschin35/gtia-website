@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollBehavior } from "../lib/motion";
 import { Nav, Footer } from "../components/home";
 import EventIntro from "../components/events/EventIntro";
 import EventCarousel from "../components/events/EventCarousel";
@@ -17,7 +18,7 @@ const Events = () => {
     const id = hash.replace("#", "");
     const scroll = () => {
       document.getElementById(id)?.scrollIntoView({
-        behavior: "smooth",
+        behavior: scrollBehavior(),
         block: "start",
       });
     };
@@ -35,6 +36,7 @@ const Events = () => {
       <div className="relative overflow-hidden bg-blue-25">
         {/* Paper Events Band logo — absolute, bleeds into Annual */}
         <div
+          data-reveal="scale"
           className="pointer-events-none absolute top-20 -right-8 z-0 hidden size-[min(600px,55vw)] lg:block"
           aria-hidden="true"
         >

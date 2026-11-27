@@ -23,6 +23,7 @@ const Join = () => {
           {join.steps.map((step) => (
             <article
               key={step.number}
+              data-reveal
               className="flex w-full flex-col gap-6 rounded-panel bg-blue-25 p-8"
             >
               <span className="text-h1 font-bold text-gold-text">{step.number}</span>
@@ -32,7 +33,7 @@ const Join = () => {
           ))}
         </div>
 
-        <ResourceLink href={join.href} className={buttonClass()}>
+        <ResourceLink href={join.href} className={buttonClass()} data-reveal>
           {join.cta}
           <ArrowIcon />
         </ResourceLink>

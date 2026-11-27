@@ -13,8 +13,9 @@ const CareerExtensionHero = () => {
       <div className="page-container flex flex-col gap-7 pt-nav pb-10">
         <div className="w-full rounded-panel bg-banner px-8 py-10 md:px-16">
           <div className="flex w-full max-w-[720px] flex-col items-start gap-6 text-left">
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
+            <Eyebrow data-reveal>{hero.eyebrow}</Eyebrow>
             <nav
+              data-reveal
               aria-label="Breadcrumb"
               className="flex items-center gap-2.5 text-h3 font-medium"
             >
@@ -31,14 +32,22 @@ const CareerExtensionHero = () => {
                 {hero.breadcrumbCurrent}
               </span>
             </nav>
-            <h1 className="m-0 w-full break-words text-display font-bold text-ink">
+            <h1
+              data-reveal
+              className="m-0 w-full break-words text-display font-bold text-ink"
+            >
               {hero.title}
             </h1>
-            <p className="m-0 text-body text-ink-soft">{hero.helper}</p>
+            <p data-reveal className="m-0 text-body text-ink-soft">
+              {hero.helper}
+            </p>
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-6 rounded-card border-[1.5px] border-gold px-7 py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          data-reveal
+          className="flex w-full flex-col gap-6 rounded-card border-[1.5px] border-gold px-7 py-5 lg:flex-row lg:items-center lg:justify-between"
+        >
           <Eyebrow variant="card" className="w-full shrink-0 font-bold lg:w-[180px]">
             {hero.noteLabel}
           </Eyebrow>

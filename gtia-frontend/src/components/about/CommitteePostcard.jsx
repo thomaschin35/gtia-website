@@ -107,6 +107,7 @@ const CommitteePostcard = ({ committee }) => {
 
   return (
     <CardFlip
+      data-reveal
       isFlipped={isFlipped}
       onMouseEnter={canHover ? () => setHovered(true) : undefined}
       onMouseLeave={canHover ? () => setHovered(false) : undefined}

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollBehavior } from "../lib/motion";
 import { Nav, Footer } from "../components/home";
 import {
   WhoWeAre,
@@ -16,7 +17,7 @@ const About = () => {
     const id = hash.replace("#", "");
     const frame = requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({
-        behavior: "smooth",
+        behavior: scrollBehavior(),
         block: "start",
       });
     });

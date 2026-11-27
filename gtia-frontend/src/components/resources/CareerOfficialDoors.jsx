@@ -25,7 +25,8 @@ const CareerOfficialDoors = () => {
             <ResourceLink
               key={row.label}
               href={row.href}
-              className="flex flex-col gap-6 rounded-panel bg-white px-8 py-7 no-underline transition-opacity hover:opacity-80 lg:flex-row lg:items-center"
+              data-reveal
+              className="group hover-lift flex flex-col gap-6 rounded-panel bg-white px-8 py-7 no-underline lg:flex-row lg:items-center"
             >
               <Eyebrow variant="card" className="w-full shrink-0 font-bold lg:w-[180px]">
                 {row.label}

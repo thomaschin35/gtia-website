@@ -24,6 +24,7 @@ const WhoWeAre = () => {
 
         {IMAGE_SRC ? (
           <img
+            data-reveal="scale"
             src={IMAGE_SRC}
             alt="Georgia Tech International Ambassadors community"
             className="h-[360px] w-full shrink-0 rounded-panel object-cover sm:h-[400px] lg:ml-auto lg:h-[500px] lg:w-[620px] lg:max-w-[620px]"

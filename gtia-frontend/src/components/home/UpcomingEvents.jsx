@@ -18,7 +18,7 @@ const UpcomingEvents = () => {
 
         <div className="flex w-full flex-wrap items-stretch justify-center gap-7">
           {upcomingEvents.map((event) => (
-            <EventCard key={event.id} {...event} />
+            <EventCard key={event.id} data-reveal {...event} />
           ))}
         </div>
       </div>

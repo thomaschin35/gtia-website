@@ -13,6 +13,7 @@ const ExecutiveBoard = () => {
       <div className="page-container flex flex-col items-stretch gap-12 py-section lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         {IMAGE_SRC ? (
           <img
+            data-reveal="scale"
             src={IMAGE_SRC}
             alt="GTIA executive board"
             className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:h-[380px] lg:w-[620px] lg:max-w-[620px]"

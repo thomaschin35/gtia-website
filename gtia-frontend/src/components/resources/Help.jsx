@@ -16,7 +16,8 @@ const Help = () => {
         <ResourceLink
           href={help.oie.href}
           id="visa"
-          className="flex w-full scroll-mt-28 flex-col gap-6 rounded-card border-[1.5px] border-gold px-7 py-5 no-underline lg:flex-row lg:items-center lg:justify-between"
+          data-reveal
+          className="group hover-lift flex w-full scroll-mt-28 flex-col gap-6 rounded-card border-[1.5px] border-gold px-7 py-5 no-underline lg:flex-row lg:items-center lg:justify-between"
         >
           <Eyebrow variant="card" className="w-full shrink-0 font-bold lg:w-[180px]">
             {help.oie.label}
@@ -30,7 +31,10 @@ const Help = () => {
           </span>
         </ResourceLink>
 
-        <div className="flex w-full flex-col items-start gap-8 rounded-panel bg-panel px-8 py-14 md:px-16 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          data-reveal
+          className="flex w-full flex-col items-start gap-8 rounded-panel bg-panel px-8 py-14 md:px-16 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div className="flex w-full max-w-[560px] shrink-0 flex-col gap-4 text-left">
             <Eyebrow variant="card">{help.ask.overline}</Eyebrow>
             <h2 className="m-0 text-h2 font-bold text-ink">{help.ask.title}</h2>

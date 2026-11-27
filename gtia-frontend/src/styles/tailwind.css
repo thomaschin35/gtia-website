@@ -88,6 +88,21 @@
   --container-page: 90rem; /* 1440 */
   --spacing-section: clamp(4.5rem, 7vw, 6rem); /* 72 to 96, top and bottom */
   --spacing-nav: 9.375rem; /* 150: clears the floating nav on first sections */
+
+  /* Motion: one easing curve and a slightly longer default, so every
+     hover and focus transition feels soft instead of snapping. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: var(--ease-smooth);
+
+  /* The nav drops in once, on the first page load (see Nav.jsx). */
+  --animate-nav-in: nav-in 0.8s var(--ease-smooth) backwards;
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      translate: 0 -1rem;
+    }
+  }
 }
 
 /* Centred page column with the side gutter. */
@@ -112,6 +127,93 @@
 
 @utility bg-banner {
   background-image: linear-gradient(90deg, var(--color-blue-50), var(--color-blue));
+}
+
+/* Cards that are links: rise a little and pick up the hover shadow. The rise
+   is skipped when the visitor has asked for reduced motion. */
+@utility hover-lift {
+  @apply transition-[translate,box-shadow] hover:shadow-lift motion-safe:hover:-translate-y-1;
+}
+
+/*
+ * Motion
+ *
+ * Scroll reveal: add `data-reveal` to an element and it fades up the first
+ * time it scrolls into view (`data-reveal="scale"` for photos). The staggering
+ * and the `data-revealed` flag come from src/lib/motion.js. The gold rule in
+ * `Eyebrow` draws itself in when its heading is revealed.
+ *
+ * These sit outside the Tailwind layers on purpose, so the hidden starting
+ * state wins over any utility on the same element.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  translate: 0 1.5rem;
+}
+
+[data-reveal="scale"]:not([data-revealed]) {
+  translate: none;
+  scale: 0.96;
+}
+
+/* `backwards` holds the hidden state through the stagger delay, then lets go
+   so hover effects on the same element work again. */
+[data-reveal][data-revealed] {
+  animation: reveal-up 0.7s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal="scale"][data-revealed] {
+  animation: reveal-scale 0.9s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-rule] {
+  transform-origin: left center;
+}
+
+[data-reveal]:not([data-revealed]) [data-rule] {
+  scale: 0 1;
+}
+
+[data-reveal][data-revealed] [data-rule] {
+  animation: rule-draw 0.8s var(--ease-smooth) calc(var(--reveal-delay, 0ms) + 250ms) backwards;
+}
+
+/* Reduced motion (and print): show everything straight away. */
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+
+  [data-reveal]:not([data-revealed]) [data-rule] {
+    scale: none;
+  }
+
+  [data-reveal][data-revealed],
+  [data-reveal][data-revealed] [data-rule] {
+    animation: none;
+  }
 }
 
 /* Names that shadcn / KokonutUI components expect, pointed at the brand. */
@@ -194,5 +296,19 @@
   /* The darker gold disappears on ink, so use the bright gold there. */
   .bg-ink :focus-visible {
     outline-color: var(--color-gold);
+  }
+
+  /* Visitors who ask their device for less motion get no CSS animation or
+     transitions, only the end state. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
   }
 }

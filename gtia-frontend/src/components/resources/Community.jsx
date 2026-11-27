@@ -6,7 +6,7 @@ import ResourceLink from "./ResourceLink";
 import { community } from "./resourcesData";
 
 const cardShell =
-  "flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel p-8 no-underline";
+  "group hover-lift flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel p-8 no-underline";
 
 /**
  * Community — Paper "GTIA Resources — Desktop" / Community (M8-0).
@@ -25,7 +25,8 @@ const Community = () => {
         <div className="flex w-full flex-col gap-6">
           <ResourceLink
             href={community.postcard.href}
-            className="overflow-hidden rounded-panel bg-white no-underline"
+            data-reveal
+            className="group hover-lift overflow-hidden rounded-panel bg-white no-underline"
           >
             <img
               src={community.postcard.image}
@@ -61,6 +62,7 @@ const Community = () => {
                     <ResourceLink
                       key={card.title}
                       href={card.href}
+                      data-reveal
                       className={cn(
                         cardShell,
                         ink ? "bg-ink" : "border border-line bg-white"

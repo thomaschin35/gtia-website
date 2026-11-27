@@ -22,7 +22,10 @@ const Mentorship = () => {
           body={mentorship.body}
         />
 
-        <div className="flex min-h-[280px] w-full flex-col overflow-hidden rounded-panel bg-white lg:flex-row">
+        <div
+          data-reveal
+          className="flex min-h-[280px] w-full flex-col overflow-hidden rounded-panel bg-white lg:flex-row"
+        >
           <img
             src={mentorship.image}
             alt={mentorship.imageAlt}

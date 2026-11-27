@@ -25,6 +25,7 @@ export default function CardFlip({
   back,
   ariaLabel,
   ariaPressed,
+  ...props
 }) {
   return (
     <div
@@ -32,6 +33,7 @@ export default function CardFlip({
       tabIndex={0}
       aria-label={ariaLabel}
       aria-pressed={ariaPressed}
+      {...props}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onClick={onClick}

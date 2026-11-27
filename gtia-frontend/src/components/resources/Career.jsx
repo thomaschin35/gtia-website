@@ -22,6 +22,7 @@ const Career = () => {
           {careerHub.cards.map((card) => (
             <article
               key={card.id}
+              data-reveal
               className="flex min-h-[280px] w-full flex-col justify-between gap-7 rounded-panel bg-white px-9 pt-9 pb-8"
             >
               <div className="flex max-w-[480px] flex-col gap-4">
@@ -31,7 +32,7 @@ const Career = () => {
               </div>
               <ResourceLink
                 href={card.href}
-                className="inline-flex w-fit items-center gap-2.5 no-underline"
+                className="group inline-flex w-fit items-center gap-2.5 no-underline"
               >
                 <span className={`text-ui font-semibold ${card.ctaClass}`}>
                   {card.cta}
@@ -47,7 +48,8 @@ const Career = () => {
             <ResourceLink
               key={door.title}
               href={door.href}
-              className="flex w-full items-center justify-between gap-4 no-underline transition-opacity hover:opacity-70"
+              data-reveal
+              className="group flex w-full items-center justify-between gap-4 no-underline transition-opacity hover:opacity-70"
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <Eyebrow variant="card">{door.overline}</Eyebrow>
@@ -60,7 +62,8 @@ const Career = () => {
 
         <ResourceLink
           href={careerHub.more.href}
-          className="flex w-full flex-col items-start justify-between gap-6 rounded-card bg-ink px-7 py-5 no-underline transition-opacity hover:opacity-95 sm:flex-row sm:items-center"
+          data-reveal
+          className="group hover-lift flex w-full flex-col items-start justify-between gap-6 rounded-card bg-ink px-7 py-5 no-underline sm:flex-row sm:items-center"
         >
           <span className="max-w-[640px] text-copy text-blue-100">
             {careerHub.more.body}

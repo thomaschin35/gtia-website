@@ -92,7 +92,8 @@ const EventCarousel = ({
           )}
         </div>
 
-        <div className="w-full overflow-hidden">
+        {/* Reveal the carousel as a whole, never its slides. */}
+        <div data-reveal className="w-full overflow-hidden">
           <div ref={sliderRef} className="keen-slider">
             {events.map((event) => (
               <div className="keen-slider__slide min-w-0" key={event.id}>
@@ -116,7 +117,7 @@ function Arrow({ direction, disabled, onClick }) {
       disabled={disabled}
       aria-label={isPrev ? "Previous events" : "Next events"}
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-pill border border-line transition-opacity",
+        "flex size-11 shrink-0 items-center justify-center rounded-pill border border-line transition-[opacity,scale] enabled:hover:scale-110 enabled:active:scale-95",
         isPrev ? "bg-white" : "bg-ink",
         disabled && "cursor-not-allowed opacity-40"
       )}
