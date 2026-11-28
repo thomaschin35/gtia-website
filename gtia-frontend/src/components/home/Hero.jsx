@@ -69,7 +69,7 @@ const Hero = () => {
           data-reveal="scale"
           role="group"
           aria-label="Interactive globe. Drag to spin it, or pick a greeting to meet an ambassador."
-          className="pointer-events-none relative mx-auto mt-10 size-[min(460px,92vw)] shrink-0 xl:absolute xl:-top-6 xl:-right-16 xl:mx-0 xl:mt-0 xl:size-[800px]"
+          className="pointer-events-none relative isolate mx-auto mt-10 size-[min(460px,92vw)] shrink-0 xl:absolute xl:-top-6 xl:-right-16 xl:mx-0 xl:mt-0 xl:size-[800px]"
         >
           <Globe />
 
