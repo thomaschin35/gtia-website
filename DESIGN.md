@@ -66,6 +66,33 @@ Letter spacing: `tracking-button`, `tracking-nav`, `tracking-label` (card labels
 - `buttonClass()`: pill button classes for any link or button. `variant`: `primary` or `accent` (on ink). `size`: `md` or `sm`.
 - `ArrowIcon`: the gold arrow.
 
+## Motion
+
+Animation is subtle and never blocks reading: things fade up a little as they scroll into view, cards rise on hover, and buttons nudge their arrow. The curve (`ease-smooth`) and the default 250ms transition are set once in `tailwind.css`, so every hover and focus change already uses them.
+
+| Tool | Use |
+| --- | --- |
+| `data-reveal` | Add to any element to fade it up the first time it scrolls into view. `data-reveal="scale"` for photos. Things that appear together are staggered automatically. |
+| `hover-lift` | For a card that is a link: rises 4px and picks up `shadow-lift` on hover. |
+| `group` | Put on a button or link card so its `ArrowIcon` nudges right on hover. `buttonClass()` already does this. |
+| `animate-nav-in` | The nav drops in once, on the first page load. |
+
+`SectionHeading` and `Eyebrow` reveal themselves (the gold rule draws in), so section titles need nothing extra. The reveal script is `src/lib/motion.js`.
+
+- Reveal the whole carousel, never the slides inside it. Slides off screen would stay blank until the slider moves.
+- Reduced motion: when the visitor's device asks for it, everything shows immediately, CSS transitions and animations are skipped, `hover-lift` no longer moves, and hash links jump instead of scrolling (use `scrollBehavior()` from `src/lib/motion.js` instead of `behavior: "smooth"`).
+- To change the speed or distance, edit the `reveal-up` and `reveal-scale` keyframes and the `[data-reveal]` rules in `tailwind.css`. `STAGGER_MS` in `motion.js` sets the gap between staggered items.
+- The globe on the home hero carries `data-reveal="scale"`. Keep it on the wrapper if the globe is replaced.
+
+### The home globe
+
+`src/components/home/Globe.jsx` is an interactive 3D globe: dots for land, gold arcs from Atlanta, and a disc painted from the brand tokens (`ink`, `gold`, `blue-*`). It turns slowly, and a visitor can drag it (on a phone, swipe sideways; vertical swipes still scroll the page). It pauses when scrolled out of view or the tab is hidden, and for reduced motion it stays still and only moves when dragged. It is a plain 2D canvas, so there is no 3D library and it adds about 8 KB gzipped.
+
+- Ambassadors: `globeData.js` (`AMBASSADORS`). Each one gets a gold arc from Atlanta and a colourful "hello" pinned to their home city that turns with the globe. Clicking a greeting turns their city to the front, holds the globe there and opens a card with their photo, hello and a short intro (close with ×, Esc or by dragging). The globe stops turning while a greeting is hovered or focused, so it is easy to click. Names, intros and photos are placeholders until real ones are added.
+- Land shape: `globeLand.js` holds a compressed world map. You should not need to touch it.
+- Look: colours come from the tokens, so changing them in `tailwind.css` recolours the globe. Spin speed, start view and dot counts are the constants at the top of `Globe.jsx`.
+- Layout: from `xl` (1280px) the globe is pinned to the right of the headline; below that it sits under the copy so it never covers the text and can be dragged.
+
 ## Adding a token
 
 Add it to `tailwind.css`. If it is a text size, radius, shadow, spacing, tracking or container name, also add it to the lists in `src/lib/utils.js`, or `cn()` may drop classes that use it.

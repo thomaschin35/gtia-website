@@ -21,3 +21,32 @@ export const testimonials = [
     meta: "Class of 2026 · France",
   },
 ];
+
+// Event photos pinned beside the quotes. `place` positions each print inside
+// the square-ish frame, `ratio` crops it, `tilt` is in degrees.
+export const wordsPhotos = [
+  {
+    src: "/assets/images/home/in-their-words/night-market.jpg",
+    alt: "GTIA members at Night Market on Tech Green",
+    caption: "Night Market",
+    place: "left-0 top-[4%] w-[58%]",
+    ratio: "aspect-[4/3]",
+    tilt: -4,
+  },
+  {
+    src: "/assets/images/home/in-their-words/rooftop.jpg",
+    alt: "Ambassadors together on a rooftop at night",
+    caption: "Rooftop crew",
+    place: "right-0 top-0 w-[44%]",
+    ratio: "aspect-square",
+    tilt: 5,
+  },
+  {
+    src: "/assets/images/home/in-their-words/culture-fest.jpg",
+    alt: "Students at Culture Fest",
+    caption: "Culture Fest",
+    place: "bottom-0 left-[22%] w-[54%]",
+    ratio: "aspect-[3/2]",
+    tilt: 2,
+  },
+];

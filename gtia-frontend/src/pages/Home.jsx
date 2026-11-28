@@ -1,4 +1,4 @@
-import { Nav, Hero, Mission, UpcomingEvents, Questions, Testimonials, Alumni, Footer } from "../components/home";
+import { Nav, Hero, Mission, UpcomingEvents, Questions, Testimonials, Alumni, Greetings, Footer } from "../components/home";
 
 const Home = () => {
   return (
@@ -10,6 +10,7 @@ const Home = () => {
       <Questions />
       <Testimonials />
       <Alumni />
+      <Greetings />
       <Footer />
     </div>
   );

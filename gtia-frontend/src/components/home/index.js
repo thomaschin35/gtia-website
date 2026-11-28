@@ -8,4 +8,5 @@ export { default as EventCard } from "./EventCard";
 export { default as Questions } from "./Questions";
 export { default as Testimonials } from "./Testimonials";
 export { default as Alumni } from "./Alumni";
+export { default as Greetings } from "./Greetings";
 export { default as Footer } from "./Footer";

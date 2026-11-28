@@ -2,14 +2,15 @@ import { Link } from "react-router-dom";
 import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import { buttonClass } from "../shared/buttonClass";
-
-// Placeholder globe (served from public/). Swap this file to update the hero art.
-const GLOBE_SRC = "/assets/images/home/globe1.png";
+import Globe from "./Globe";
+import { memberPhotos, memberStats } from "./heroData";
 
 /**
  * Hero — from Paper "GTIA Homepage — Desktop" / Hero (D-0).
  * - Copy is a fixed 560px left column so the headline wraps to ~3 lines.
- * - Globe is absolute and pinned to the right (right: 16px) so it tracks resize.
+ * - Globe is absolute and pinned to the right on wide screens so it tracks
+ *   resize; below `xl` it sits under the copy, fully in view, so it can be
+ *   dragged without covering the text.
  */
 const Hero = () => {
   return (
@@ -17,7 +18,7 @@ const Hero = () => {
       id="hero"
       className="hero relative w-full overflow-hidden bg-wash"
     >
-      <div className="page-container relative flex min-h-[760px] items-center pt-nav pb-28">
+      <div className="page-container relative flex min-h-[760px] flex-col items-start justify-center pt-nav pb-8 xl:flex-row xl:items-center xl:justify-start xl:pb-28">
         {/* Fixed-width copy column — forces headline wrap like Paper (560px) */}
         <div className="relative z-10 box-border flex w-[min(560px,100%)] min-w-0 shrink-0 flex-col items-start gap-8 text-left">
           <Eyebrow data-reveal>GEORGIA TECH</Eyebrow>
@@ -41,19 +42,37 @@ const Hero = () => {
             LEARN MORE
             <ArrowIcon />
           </Link>
+
+          <div data-reveal className="flex items-center gap-3.5">
+            <div className="flex shrink-0" aria-hidden="true">
+              {memberPhotos.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  className="-ml-3 size-11 rounded-pill border-[3px] border-blue-25 object-cover first:ml-0"
+                />
+              ))}
+            </div>
+            <p className="m-0 text-small text-ink-soft">
+              <strong className="block text-copy font-semibold text-ink">
+                {memberStats.ambassadors} ambassadors
+              </strong>
+              from {memberStats.countries} countries
+            </p>
+          </div>
         </div>
 
-        {/* Pinned to the right; oversized so it bleeds off the top/right edge */}
+        {/* Interactive globe. Wide screens: pinned to the right, tucked a
+            little under the nav and off the right edge. Smaller: under the copy. */}
         <div
           data-reveal="scale"
-          role="img"
-          aria-label="Illustrated globe representing GTIA's international community"
-          className="pointer-events-none absolute -top-24 -right-20 size-[min(920px,78vw)] lg:size-[850px]"
+          role="group"
+          aria-label="Interactive globe. Drag to spin it, or pick a greeting to meet an ambassador."
+          className="pointer-events-none relative mx-auto mt-10 size-[min(460px,92vw)] shrink-0 xl:absolute xl:-top-6 xl:-right-16 xl:mx-0 xl:mt-0 xl:size-[800px]"
         >
-          <div
-            className="absolute inset-0 bg-contain bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${GLOBE_SRC})` }}
-          />
+          <Globe />
+
         </div>
       </div>
     </section>

@@ -103,6 +103,24 @@
       translate: 0 -1rem;
     }
   }
+
+  /* The ambassador card on the home globe pops open as their city turns in. */
+  --animate-pop: pop 0.45s var(--ease-smooth) 0.2s backwards;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.9;
+      translate: 0 0.75rem;
+    }
+  }
+
+  /* The greetings bar above the home footer scrolls slowly. */
+  --animate-marquee: marquee 70s linear infinite;
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
 }
 
 /* Centred page column with the side gutter. */
