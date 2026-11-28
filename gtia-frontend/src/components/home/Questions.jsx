@@ -19,7 +19,7 @@ const Questions = () => {
     <section className="w-full bg-white">
       <div className="page-container py-section">
         <div className="flex w-full flex-col items-start gap-12 rounded-panel bg-panel p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:p-16">
-          <div className="flex w-[min(520px,100%)] min-w-0 shrink-0 flex-col items-start gap-[22px] text-left">
+          <div className="flex w-[min(520px,100%)] min-w-0 shrink-0 flex-col items-start gap-[22px] text-left lg:w-auto lg:shrink lg:basis-[520px]">
             <SectionHeading
               size="h1"
               eyebrow="WE'RE HERE FOR YOU"
@@ -36,7 +36,7 @@ const Questions = () => {
             </a>
           </div>
 
-          <div className="flex w-full min-w-0 flex-col gap-3.5 lg:w-[420px] lg:shrink-0">
+          <div className="flex w-full min-w-0 flex-col gap-3.5 lg:w-auto lg:basis-[420px]">
             {topics.map((topic) => (
               <Link
                 key={topic.id}

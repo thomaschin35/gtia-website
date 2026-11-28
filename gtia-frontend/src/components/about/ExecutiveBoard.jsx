@@ -16,7 +16,7 @@ const ExecutiveBoard = () => {
             data-reveal="scale"
             src={IMAGE_SRC}
             alt="GTIA executive board"
-            className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:h-[380px] lg:w-[620px] lg:max-w-[620px]"
+            className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:aspect-[620/380] lg:h-auto lg:w-auto lg:min-w-0 lg:max-w-[620px] lg:shrink lg:basis-[620px]"
           />
         ) : (
           <div
@@ -26,7 +26,7 @@ const ExecutiveBoard = () => {
           />
         )}
 
-        <div className="w-[min(560px,100%)] min-w-0 shrink-0">
+        <div className="w-[min(560px,100%)] min-w-0 shrink-0 lg:w-auto lg:shrink lg:basis-[560px]">
           <SectionHeading
             size="h1"
             eyebrow="LEADERSHIP"

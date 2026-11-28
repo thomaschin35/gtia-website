@@ -11,7 +11,7 @@ const WhoWeAre = () => {
   return (
     <section id="who-we-are" className="who-we-are w-full bg-white">
       <div className="page-container flex flex-col items-stretch gap-12 pt-nav pb-section lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-        <div className="w-[min(560px,100%)] min-w-0 shrink-0">
+        <div className="w-[min(560px,100%)] min-w-0 shrink-0 lg:w-auto lg:shrink lg:basis-[560px]">
           <SectionHeading
             as="h1"
             size="h1"
@@ -27,7 +27,7 @@ const WhoWeAre = () => {
             data-reveal="scale"
             src={IMAGE_SRC}
             alt="Georgia Tech International Ambassadors community"
-            className="h-[360px] w-full shrink-0 rounded-panel object-cover sm:h-[400px] lg:ml-auto lg:h-[500px] lg:w-[620px] lg:max-w-[620px]"
+            className="h-[360px] w-full shrink-0 rounded-panel object-cover sm:h-[400px] lg:ml-auto lg:aspect-[620/500] lg:h-auto lg:w-auto lg:min-w-0 lg:max-w-[620px] lg:shrink lg:basis-[620px]"
           />
         ) : (
           <div

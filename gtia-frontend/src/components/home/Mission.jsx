@@ -9,8 +9,8 @@ const Mission = () => {
   return (
     <section className="w-full bg-white">
       <div className="page-container flex flex-col items-stretch gap-12 py-section lg:flex-row lg:items-center lg:justify-between lg:gap-[72px]">
-        {/* Fixed 620px column — Paper bound so the headline wraps */}
-        <div className="box-border flex w-[min(620px,100%)] max-w-[620px] min-w-0 shrink-0 flex-col items-start gap-7 text-left">
+        {/* Up to 620px, the Paper bound, so the headline wraps */}
+        <div className="box-border flex w-[min(620px,100%)] max-w-[620px] min-w-0 shrink-0 flex-col items-start gap-7 text-left lg:w-auto lg:shrink lg:basis-[620px]">
           <Eyebrow data-reveal>OUR MISSION</Eyebrow>
 
           <h2
@@ -56,7 +56,7 @@ const Mission = () => {
             data-reveal="scale"
             src="/assets/images/events/night-market.jpg"
             alt="Night Market"
-            className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:ml-auto lg:h-[380px] lg:w-[620px] lg:max-w-[620px]"
+            className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:ml-auto lg:aspect-[620/380] lg:h-auto lg:w-auto lg:min-w-0 lg:max-w-[620px] lg:shrink lg:basis-[620px]"
           />
       </div>
     </section>
