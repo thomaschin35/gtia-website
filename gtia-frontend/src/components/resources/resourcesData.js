@@ -1,4 +1,119 @@
+import {
+  Briefcase,
+  Handshake,
+  HeartPulse,
+  House,
+  IdCard,
+  Mail,
+  PlaneLanding,
+  Users,
+} from "lucide-react";
+
 export const CONTACT_EMAIL = "info@gtiambassadors.com";
+
+const ISSS = "https://isss.oie.gatech.edu";
+
+/** Top of the Resources page: pick a need, go straight to it. */
+export const start = {
+  eyebrow: "Resources for international students",
+  title: "What do you need help with?",
+  urgent: {
+    title: "Need help now?",
+    // Numbers from gatech.edu/emergency and mentalhealth.gatech.edu.
+    contacts: [
+      {
+        name: "Campus Police",
+        number: "404.894.2500",
+        tel: "+14048942500",
+        note: "911 off campus",
+      },
+      {
+        name: "Counseling",
+        number: "404.894.2575",
+        tel: "+14048942575",
+        note: "also after hours",
+      },
+    ],
+  },
+  // `source` names the site an outside link opens. `anchor` keeps old
+  // bookmarks working. `featured` is the navy tile.
+  needs: [
+    {
+      icon: IdCard,
+      title: "Visa and work permission",
+      detail: "I-20, CPT, OPT, travel",
+      href: `${ISSS}/`,
+      source: "ISSS",
+      anchor: "visa",
+      featured: true,
+    },
+    {
+      icon: PlaneLanding,
+      title: "I just arrived",
+      detail: "Check-in and first steps",
+      href: `${ISSS}/content/new-international-student-checklist`,
+      source: "ISSS",
+    },
+    {
+      icon: HeartPulse,
+      title: "Health and insurance",
+      detail: "Insurance, shots, clinic",
+      href: `${ISSS}/content/health-insurance-health-services-georgia-tech`,
+      source: "ISSS",
+    },
+    {
+      icon: House,
+      title: "Housing",
+      detail: "On and off campus",
+      href: `${ISSS}/content/housing-campus-and-around-gt`,
+      source: "ISSS",
+    },
+    {
+      icon: Briefcase,
+      title: "Jobs and internships",
+      detail: "Career help and alumni",
+      href: "/resources#career",
+    },
+    {
+      icon: Users,
+      title: "Friends and community",
+      detail: "Clubs, events, Atlanta",
+      href: "/resources#community",
+    },
+    {
+      icon: Handshake,
+      title: "A student mentor",
+      detail: "Get paired with someone",
+      href: "/resources#mentorship",
+    },
+    {
+      icon: Mail,
+      title: "Ask a person",
+      detail: "Not listed? Write to us",
+      href: "/resources#help",
+    },
+  ],
+  note: "ISSS gives the official visa answer. GTIA does not advise on your case.",
+  guidesTitle: "More official guides",
+  guides: [
+    {
+      title: "Arriving at the airport",
+      href: `${ISSS}/content/arriving-airport-getting-gt`,
+    },
+    {
+      title: "Social Security number",
+      href: `${ISSS}/content/social-security-numbers`,
+    },
+    {
+      title: "Immunizations",
+      href: "https://health.gatech.edu/immunization/requirements",
+    },
+    { title: "On-campus jobs", href: `${ISSS}/content/campus-employment` },
+    { title: "Getting around", href: `${ISSS}/content/campus-transportation` },
+    { title: "Money", href: `${ISSS}/content/financial-resources` },
+    { title: "Wellness", href: `${ISSS}/content/wellness-resources` },
+  ],
+};
 
 export const careerHub = {
   eyebrow: "01 · CAREER",
@@ -142,12 +257,6 @@ export const join = {
 };
 
 export const help = {
-  oie: {
-    label: "VISA & IMMIGRATION",
-    body: "We walk you to OIE. We do not advise on your case.",
-    cta: "Go to OIE",
-    href: "https://isss.oie.gatech.edu/",
-  },
   ask: {
     overline: "STILL LOOKING?",
     title: "Ask an ambassador.",

@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
-
-const isHttp = (href) =>
-  href.startsWith("http://") || href.startsWith("https://");
+import { isExternal } from "./links";
 
 const isMailto = (href) => href.startsWith("mailto:");
 
@@ -18,7 +16,7 @@ const ResourceLink = ({ href, className, children, ...props }) => {
     );
   }
 
-  if (isHttp(href)) {
+  if (isExternal(href)) {
     return (
       <a
         href={href}
@@ -28,6 +26,7 @@ const ResourceLink = ({ href, className, children, ...props }) => {
         {...props}
       >
         {children}
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   }
