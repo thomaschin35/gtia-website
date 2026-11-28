@@ -18,7 +18,6 @@ The site is styled with Tailwind only. Bootstrap's stylesheet was removed becaus
 | `blue-100`, `blue-50`, `blue-25` | `#CEEFFF`, `#E4F6FF`, `#F1FAFF` | Tinted surfaces; `blue-25` is the alternate section background |
 | `white` | `#FBFEFF` | Page and card background |
 | `line` | `#DDE8EF` | Borders and dividers |
-| `night` | `#252829` | The Events logo disc |
 | `grey` | `#A9B1B5` | Decorative marks only; too light for text |
 | `tint-*` | | Committee panels while their photos load |
 
@@ -30,7 +29,7 @@ Outfit throughout. Each class sets size, line height and (for headings) letter s
 
 | Class | Size (px) | Use |
 | --- | --- | --- |
-| `text-display` | 40 to 64 | Home and Resources hero headlines |
+| `text-display` | 40 to 64 | Home, Events and Resources hero headlines |
 | `text-h1` | 32 to 44 | Page titles and large home and events headings |
 | `text-h2` | 28 to 36 | Section headings |
 | `text-title` | 28 | Large card titles |
@@ -58,12 +57,13 @@ Letter spacing: `tracking-button`, `tracking-nav`, `tracking-label` (card labels
 | `py-section` | 72 to 96px | Section top and bottom padding |
 | `pt-nav` | 150px | Top of a page's first section, clearing the nav |
 | `bg-wash` / `bg-panel` / `bg-banner` | | Hero fade / soft panel / strong banner gradient |
+| `bg-spotlight` | | Soft light behind the logo on the navy Events header, used with `bg-ink` |
 
 ## Shared components (`src/components/shared/`)
 
 - `SectionHeading`: eyebrow, heading and intro. Options: `size="h1"`, `align="center"`, `split`.
 - `Eyebrow`: `section` (gold rule, for left-aligned headings), `centered` (gold text), `card` (add `onDark` on ink).
-- `buttonClass()`: pill button classes for any link or button. `variant`: `primary` or `accent` (on ink). `size`: `md` or `sm`.
+- `buttonClass()`: pill button classes for any link or button. `variant`: `primary`, or `accent` and `outline` (both on ink). `size`: `md` or `sm`.
 - `ArrowIcon`: the gold arrow.
 
 ## Motion
@@ -83,6 +83,7 @@ Animation is subtle and never blocks reading: things fade up a little as they sc
 - Reduced motion: when the visitor's device asks for it, everything shows immediately, CSS transitions and animations are skipped, `hover-lift` no longer moves, and hash links jump instead of scrolling (use `scrollBehavior()` from `src/lib/motion.js` instead of `behavior: "smooth"`).
 - To change the speed or distance, edit the `reveal-up` and `reveal-scale` keyframes and the `[data-reveal]` rules in `tailwind.css`. `STAGGER_MS` in `motion.js` sets the gap between staggered items.
 - The globe on the home hero carries `data-reveal="scale"`. Keep it on the wrapper if the globe is replaced.
+- The painted logo on the Events header is a looping GIF (`home/logo.gif`). For reduced motion it swaps to the finished frame, `home/logo-still.png`. If the artwork changes, replace both.
 
 ### The home globe
 

@@ -33,21 +33,7 @@ const Events = () => {
   return (
     <div className="events min-h-screen bg-white font-sans text-ink">
       <Nav />
-      <div className="relative overflow-hidden bg-blue-25">
-        {/* Paper Events Band logo — absolute, bleeds into Annual */}
-        <div
-          data-reveal="scale"
-          className="pointer-events-none absolute top-20 -right-8 z-0 hidden size-[min(600px,55vw)] lg:block"
-          aria-hidden="true"
-        >
-          <div className="size-full overflow-hidden rounded-full bg-night">
-            <img
-              src="/assets/images/home/logo.gif"
-              alt=""
-              className="size-full object-cover object-center"
-            />
-          </div>
-        </div>
+      <div className="bg-blue-25">
         <EventIntro />
         <EventCarousel
           id="annual-events"
@@ -55,7 +41,7 @@ const Events = () => {
           title="Annual Events"
           events={annualEvents}
           className="bg-transparent"
-          contentClassName="relative z-10 pt-10"
+          contentClassName="pt-10"
         />
       </div>
       <EventCarousel

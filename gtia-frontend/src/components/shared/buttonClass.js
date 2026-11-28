@@ -8,6 +8,7 @@ const button = cva(
       variant: {
         primary: "bg-ink text-white", // the default call to action
         accent: "bg-gold text-ink", // on ink backgrounds
+        outline: "border border-blue/45 text-white", // second choices on ink
       },
       size: {
         md: "px-8 py-3.5 text-copy leading-5 tracking-button",

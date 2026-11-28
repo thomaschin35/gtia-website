@@ -21,7 +21,6 @@
   --color-blue-50: #e4f6ff;
   --color-blue-25: #f1faff;
   --color-white: #fbfeff;
-  --color-night: #252829;
 
   /* Neutrals */
   --color-meta: #4e6270; /* small secondary text */
@@ -145,6 +144,23 @@
 
 @utility bg-banner {
   background-image: linear-gradient(90deg, var(--color-blue-50), var(--color-blue));
+}
+
+/* A soft light behind the logo on the navy Events header (use with bg-ink).
+   The logo sits on top on phones and on the right from md up. */
+@utility bg-spotlight {
+  background-image: radial-gradient(
+    ellipse 80% 30% at 50% 17%,
+    color-mix(in srgb, var(--color-blue) 16%, transparent),
+    transparent 75%
+  );
+  @variant md {
+    background-image: radial-gradient(
+      ellipse 46% 90% at 80% 50%,
+      color-mix(in srgb, var(--color-blue) 16%, transparent),
+      transparent 70%
+    );
+  }
 }
 
 /* Cards that are links: rise a little and pick up the hover shadow. The rise
