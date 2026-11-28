@@ -20,6 +20,7 @@ const Mentorship = () => {
         <SectionHeading
           eyebrow={mentorship.eyebrow}
           title={mentorship.title}
+          subtitle={mentorship.subtitle}
           body={mentorship.body}
         />
 

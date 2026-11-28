@@ -2,6 +2,7 @@ import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
 import ResourceLink from "./ResourceLink";
+import { isExternal } from "./links";
 import { careerExtension } from "./resourcesData";
 
 /**
@@ -31,11 +32,11 @@ const CareerOfficialDoors = () => {
               <Eyebrow variant="card" className="w-full shrink-0 font-bold lg:w-[180px]">
                 {row.label}
               </Eyebrow>
-              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="text-h3 font-semibold text-ink">{row.title}</span>
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <h3 className="m-0 text-h3 font-semibold text-ink">{row.title}</h3>
                 <span className="text-copy text-ink-soft">{row.body}</span>
-              </span>
-              <ArrowIcon size={16} />
+              </div>
+              <ArrowIcon size={16} external={isExternal(row.href)} />
             </ResourceLink>
           ))}
         </div>

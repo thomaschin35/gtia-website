@@ -14,9 +14,9 @@ export const footerColumns = [
     title: "RESOURCES",
     links: [
       { label: "Career", href: "/resources/career" },
-      { label: "New Students", href: "/resources#community" },
+      { label: "I just arrived", href: "/resources#start" },
       { label: "Mentorship", href: "/resources#mentorship" },
-      { label: "FAQ", href: "/resources#help" },
+      { label: "Ask us", href: "/resources#help" },
     ],
   },
   {

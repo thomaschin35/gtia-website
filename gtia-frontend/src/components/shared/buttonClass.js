@@ -7,6 +7,7 @@ const button = cva(
     variants: {
       variant: {
         primary: "bg-ink text-white", // the default call to action
+        secondary: "border border-ink text-ink", // second choices on light
         accent: "bg-gold text-ink", // on ink backgrounds
         outline: "border border-blue/45 text-white", // second choices on ink
       },

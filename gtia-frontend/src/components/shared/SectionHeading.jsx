@@ -3,6 +3,7 @@ import Eyebrow from "./Eyebrow";
 
 /**
  * Eyebrow, heading and optional intro paragraph.
+ * `subtitle` adds one line directly under the heading.
  *
  * size   "h1" for page titles and marquee headings, "h2" for sections.
  * align  "center" centres the block and drops the gold rule.
@@ -11,6 +12,7 @@ import Eyebrow from "./Eyebrow";
 const SectionHeading = ({
   eyebrow,
   title,
+  subtitle,
   body,
   as: Heading = "h2",
   size = "h2",
@@ -49,6 +51,11 @@ const SectionHeading = ({
         >
           {title}
         </Heading>
+        {subtitle && (
+          <p data-reveal className="m-0 text-body font-medium text-ink">
+            {subtitle}
+          </p>
+        )}
       </div>
       {body && (
         <p

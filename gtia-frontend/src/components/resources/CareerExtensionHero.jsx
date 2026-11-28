@@ -21,7 +21,7 @@ const CareerExtensionHero = () => {
             >
               <Link
                 to={hero.breadcrumbParentHref}
-                className="text-ink-soft no-underline transition-opacity hover:opacity-70"
+                className="-my-2 py-2 text-ink-soft no-underline transition-opacity hover:opacity-70"
               >
                 {hero.breadcrumbParent}
               </Link>

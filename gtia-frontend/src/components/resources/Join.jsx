@@ -16,6 +16,7 @@ const Join = () => {
           split
           eyebrow={join.eyebrow}
           title={join.title}
+          subtitle={join.subtitle}
           body={join.body}
           bodyClassName="max-w-[420px]"
         />

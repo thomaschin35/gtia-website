@@ -11,6 +11,8 @@ import {
 import { CONTACT_EMAIL } from "../shared/contact";
 
 const ISSS = "https://isss.oie.gatech.edu";
+const F1_EMPLOYMENT = `${ISSS}/isss/f-1-employment-overview`;
+const CAREER_EVENTS = "https://career.gatech.edu/events/";
 
 /** Top of the Resources page: pick a need, go straight to it. */
 export const start = {
@@ -116,55 +118,63 @@ export const start = {
 
 export const careerHub = {
   eyebrow: "01 · CAREER",
-  title: "Finding work here is a different game.",
-  body: "Ambassadors share their firsthand job search experiences. For official authorization and visa rules, always consult ISSS and the Career Center.",
+  title: "Jobs and internships",
+  subtitle: "Finding work here is a different game.",
+  body: "Ambassadors share their own job search experience. For visa and work permission rules, always ask ISSS and the Career Center.",
   cards: [
     {
       id: "internships",
       overline: "THIS YEAR",
       title: "Internships while you’re here",
-      body: "Find out where to start and who to ask. International student workshops on CareerBuzz are your best first step.",
-      cta: "See workshops",
-      href: "/resources/career#workshops",
-      ctaClass: "text-ink",
+      body: "Find out where to start and who to ask. Workshops for international students are a good first step.",
+      cta: "See career events",
+      href: CAREER_EVENTS,
+      variant: "primary",
     },
     {
       id: "jobs",
       overline: "AFTER GRAD",
       title: "Jobs after you graduate",
-      body: "Learn from alumni who successfully navigated the full-time search and get the unwritten advice you won't find in a handbook.",
+      body: "Learn from alumni who went through the full-time search, including the advice a handbook leaves out.",
       cta: "Talk to alumni",
       href: `mailto:${CONTACT_EMAIL}?subject=Talk%20to%20alumni`,
-      ctaClass: "text-gold-text",
+      variant: "secondary",
     },
   ],
   doors: [
+    {
+      overline: "WORK PERMISSION",
+      title: "ISSS: F-1 employment",
+      href: F1_EMPLOYMENT,
+    },
     {
       overline: "CAMPUS",
       title: "Career Center",
       href: "https://career.gatech.edu/",
     },
     {
-      overline: "PLATFORM",
-      title: "CareerBuzz",
-      href: "https://career.gatech.edu/careerbuzz/",
+      overline: "WORKSHOPS",
+      title: "Career Center events",
+      href: CAREER_EVENTS,
     },
     {
-      overline: "WORKSHOPS",
-      title: "Career workshops",
-      href: "https://career.gatech.edu/careerbuzz/",
+      overline: "JOB BOARD",
+      title: "CareerBuzz",
+      tag: "GT login",
+      href: "https://gatech-csm.symplicity.com/",
     },
   ],
   more: {
-    body: "Official doors, workshops, and the authorization conversation",
-    cta: "Open career resources",
+    body: "Work permission, employer sponsors and how to talk about both",
+    cta: "Open the career guide",
     href: "/resources/career",
   },
 };
 
 export const community = {
   eyebrow: "02 · COMMUNITY",
-  title: "Campus is smaller once you know people.",
+  title: "Find your community",
+  subtitle: "Campus is smaller once you know people.",
   body: "Use Engage to find your crowd. Use GTIA and campus resources to map out your semester.",
   postcard: {
     image: "/assets/images/resources/community-orgs.jpg",
@@ -218,7 +228,8 @@ export const community = {
 
 export const mentorship = {
   eyebrow: "03 · MENTORSHIP",
-  title: "Someone who has walked in your shoes changes everything.",
+  title: "Get a student mentor",
+  subtitle: "Someone who has walked in your shoes changes everything.",
   body: "Connect with a current student who can help you navigate life at Tech.",
   image: "/assets/images/resources/mentorship.jpg",
   imageAlt: "GTIA members together at a social event",
@@ -231,14 +242,15 @@ export const mentorship = {
 };
 
 export const join = {
-  eyebrow: "04 · JOIN GTIA",
-  title: "Become the person you needed.",
+  eyebrow: "04 · BECOME AN AMBASSADOR",
+  title: "Join GTIA",
+  subtitle: "Become the person you needed.",
   body: "No secret handshake. Three steps, then you’re in the room with us.",
   steps: [
     {
       number: "01",
       title: "Apply",
-      body: "A short form about who you are and why you want to join GTIA.",
+      body: "Email us who you are and why you want to join GTIA.",
     },
     {
       number: "02",
@@ -271,7 +283,7 @@ export const careerExtension = {
     breadcrumbParent: "Resources",
     breadcrumbParentHref: "/resources",
     breadcrumbCurrent: "Career",
-    title: "THE OFFICIAL DOORS.",
+    title: "Official career offices",
     helper:
       "The offices, the calendar, and how to talk about work authorization.",
     noteLabel: "A NOTE",
@@ -286,7 +298,7 @@ export const careerExtension = {
         label: "ISSS",
         title: "International student employment",
         body: "CPT, OPT, and J-1 academic training. Authorization starts here, not with GTIA.",
-        href: "https://isss.oie.gatech.edu/isss/f-1-employment-overview",
+        href: F1_EMPLOYMENT,
       },
       {
         label: "CAREER CENTER",
@@ -304,21 +316,21 @@ export const careerExtension = {
   },
   practice: {
     eyebrow: "NEXT",
-    title: "Then the conversation.",
+    title: "Workshops and work permission",
     body: "Workshops first. Then how you talk about authorization, and how you research sponsors — not a GTIA list.",
     workshops: {
       overline: "WORKSHOPS",
       title: "International-student workshops",
-      body: "Career Center runs them. Dates live on the CareerBuzz calendar — we do not reprint them here.",
-      cta: "Open CareerBuzz events",
-      href: "https://career.gatech.edu/careerbuzz/",
+      body: "Career Center runs them. Dates are on its events page, so we do not reprint them here.",
+      cta: "Open Career Center events",
+      href: CAREER_EVENTS,
     },
     pair: [
       {
-        overline: "THE CONVERSATION",
+        overline: "VIDEO FROM UC BERKELEY · PART 1",
         title: "When work authorization comes up",
         body: "How and when to talk about it with employers. Watch this, then confirm the latest with ISSS.",
-        cta: "Watch the conversation",
+        cta: "Watch the video",
         href: "https://www.youtube.com/watch?v=1StAhgiJ2Kc",
       },
       {

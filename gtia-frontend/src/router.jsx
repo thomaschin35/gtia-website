@@ -3,8 +3,9 @@ import {
   Navigate,
   Outlet,
   ScrollRestoration,
+  useMatches,
 } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -19,14 +20,26 @@ const withSuspense = (Component) => (
   </Suspense>
 );
 
+// The tab title for the home page; the same as in index.html.
+const SITE_TITLE = "GTIA - Georgia Tech International Ambassadors";
+
 // Root layout: resets scroll to the top on page changes (and restores it on
 // back/forward) so a new page doesn't open where the last one was scrolled.
-const RootLayout = () => (
-  <>
-    <ScrollRestoration />
-    <Outlet />
-  </>
-);
+// It also names the browser tab from the route's `handle.title`.
+const RootLayout = () => {
+  const title = useMatches().at(-1)?.handle?.title;
+
+  useEffect(() => {
+    document.title = title ? `${title} | GTIA` : SITE_TITLE;
+  }, [title]);
+
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+};
 
 const router = createBrowserRouter([
   {
@@ -42,18 +55,22 @@ const router = createBrowserRouter([
       },
       {
         path: "/about",
+        handle: { title: "About" },
         element: withSuspense(About),
       },
       {
         path: "/events",
+        handle: { title: "Events" },
         element: withSuspense(Events),
       },
       {
         path: "/resources",
+        handle: { title: "Resources" },
         element: withSuspense(Resources),
       },
       {
         path: "/resources/career",
+        handle: { title: "Career resources" },
         element: withSuspense(CareerResources),
       },
       {
@@ -62,6 +79,7 @@ const router = createBrowserRouter([
       },
       {
         path: "*",
+        handle: { title: "Page not found" },
         element: withSuspense(NotFound),
       },
     ],

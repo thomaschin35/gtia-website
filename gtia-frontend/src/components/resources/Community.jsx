@@ -4,6 +4,7 @@ import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
 import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
+import { isExternal } from "./links";
 import { community } from "./resourcesData";
 
 const cardShell =
@@ -19,6 +20,7 @@ const Community = () => {
         <SectionHeading
           eyebrow={community.eyebrow}
           title={community.title}
+          subtitle={community.subtitle}
           body={community.body}
           bodyClassName="max-w-[760px]"
         />
@@ -36,9 +38,9 @@ const Community = () => {
             />
             <div className="flex flex-col gap-4 p-8">
               <Eyebrow variant="card">{community.postcard.overline}</Eyebrow>
-              <span className="text-title font-bold text-ink">
+              <h3 className="m-0 text-title font-bold text-ink">
                 {community.postcard.title}
-              </span>
+              </h3>
               <span className="max-w-[720px] text-copy text-ink-soft">
                 {community.postcard.body}
               </span>
@@ -46,7 +48,10 @@ const Community = () => {
                 <span className="text-small font-semibold text-gold-text">
                   {community.postcard.cta}
                 </span>
-                <ArrowIcon size={16} />
+                <ArrowIcon
+                  size={16}
+                  external={isExternal(community.postcard.href)}
+                />
               </span>
             </div>
           </ResourceLink>
@@ -69,18 +74,18 @@ const Community = () => {
                         ink ? "bg-ink" : "border border-line bg-white"
                       )}
                     >
-                      <span className="flex max-w-[580px] flex-col gap-4">
+                      <div className="flex max-w-[580px] flex-col gap-4">
                         <Eyebrow variant="card" onDark={ink}>
                           {card.overline}
                         </Eyebrow>
-                        <span
+                        <h3
                           className={cn(
-                            "text-h3 font-bold",
+                            "m-0 text-h3 font-bold",
                             ink ? "text-white" : "text-ink"
                           )}
                         >
                           {card.title}
-                        </span>
+                        </h3>
                         <span
                           className={cn(
                             "text-copy",
@@ -89,7 +94,7 @@ const Community = () => {
                         >
                           {card.body}
                         </span>
-                      </span>
+                      </div>
                       <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <span className="inline-flex items-center gap-2">
                           <span
@@ -100,7 +105,10 @@ const Community = () => {
                           >
                             {card.cta}
                           </span>
-                          <ArrowIcon size={16} />
+                          <ArrowIcon
+                            size={16}
+                            external={isExternal(card.href)}
+                          />
                         </span>
                         {card.href.startsWith("mailto:") && (
                           <span

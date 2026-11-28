@@ -61,10 +61,11 @@ Letter spacing: `tracking-button`, `tracking-nav`, `tracking-label` (card labels
 
 ## Shared components (`src/components/shared/`)
 
-- `SectionHeading`: eyebrow, heading and intro. Options: `size="h1"`, `align="center"`, `split`.
+- `SectionHeading`: eyebrow, heading and intro. Options: `subtitle` (one line under the heading), `size="h1"`, `align="center"`, `split`.
 - `Eyebrow`: `section` (gold rule, for left-aligned headings), `centered` (gold text), `card` (add `onDark` on ink).
-- `buttonClass()`: pill button classes for any link or button. `variant`: `primary`, or `accent` and `outline` (both on ink). `size`: `md` or `sm`.
-- `ArrowIcon`: the gold arrow.
+- `buttonClass()`: pill button classes for any link or button. `variant`: `primary` or `secondary` (on light), `accent` or `outline` (on ink). `size`: `md` or `sm`.
+- `ArrowIcon`: the gold arrow. Add `external` for links that leave the site.
+- `contact.js`: the contact email and reply time. Use these instead of typing the address.
 
 ## Motion
 

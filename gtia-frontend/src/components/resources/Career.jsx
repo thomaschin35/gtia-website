@@ -1,7 +1,10 @@
 import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
+import { buttonClass } from "../shared/buttonClass";
+import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
+import { isExternal } from "./links";
 import { careerHub } from "./resourcesData";
 
 /**
@@ -15,6 +18,7 @@ const Career = () => {
           split
           eyebrow={careerHub.eyebrow}
           title={careerHub.title}
+          subtitle={careerHub.subtitle}
           body={careerHub.body}
         />
 
@@ -23,39 +27,53 @@ const Career = () => {
             <article
               key={card.id}
               data-reveal
-              className="flex min-h-[280px] w-full flex-col justify-between gap-7 rounded-panel bg-white px-9 pt-9 pb-8"
+              className="flex min-h-[260px] w-full flex-col justify-between gap-7 rounded-panel bg-white px-6 pt-7 pb-6 md:px-9 md:pt-9 md:pb-8"
             >
               <div className="flex max-w-[480px] flex-col gap-4">
                 <Eyebrow variant="card">{card.overline}</Eyebrow>
                 <h3 className="m-0 text-title font-bold text-ink">{card.title}</h3>
                 <p className="m-0 text-copy text-ink-soft">{card.body}</p>
               </div>
-              <ResourceLink
-                href={card.href}
-                className="group inline-flex w-fit items-center gap-2.5 no-underline"
-              >
-                <span className={`text-ui font-semibold ${card.ctaClass}`}>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <ResourceLink
+                  href={card.href}
+                  className={buttonClass({ variant: card.variant })}
+                >
                   {card.cta}
-                </span>
-                <ArrowIcon size={16} />
-              </ResourceLink>
+                  <ArrowIcon size={16} external={isExternal(card.href)} />
+                </ResourceLink>
+                {card.href.startsWith("mailto:") && (
+                  <span className="select-all text-small text-meta">
+                    {CONTACT_EMAIL}
+                  </span>
+                )}
+              </div>
             </article>
           ))}
         </div>
 
-        <div className="flex w-full flex-col gap-6 border-t border-line pt-2 lg:flex-row lg:gap-12">
+        <div className="grid w-full gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {careerHub.doors.map((door) => (
             <ResourceLink
               key={door.title}
               href={door.href}
               data-reveal
-              className="group flex w-full items-center justify-between gap-4 no-underline transition-opacity hover:opacity-70"
+              className="group hover-lift flex min-h-19 items-center justify-between gap-3 rounded-card bg-white px-5 py-3.5 no-underline"
             >
-              <span className="flex min-w-0 flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <Eyebrow variant="card">{door.overline}</Eyebrow>
-                <span className="text-item font-semibold text-ink">{door.title}</span>
-              </span>
-              <ArrowIcon />
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <h3 className="m-0 text-item font-semibold text-ink">
+                    {door.title}
+                  </h3>
+                  {door.tag && (
+                    <span className="rounded-pill border border-line px-2 py-0.5 text-caption font-medium text-meta">
+                      {door.tag}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <ArrowIcon external={isExternal(door.href)} />
             </ResourceLink>
           ))}
         </div>

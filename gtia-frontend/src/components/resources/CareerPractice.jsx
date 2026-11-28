@@ -2,6 +2,7 @@ import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
 import ResourceLink from "./ResourceLink";
+import { isExternal } from "./links";
 import { careerExtension } from "./resourcesData";
 
 /**
@@ -24,24 +25,24 @@ const CareerPractice = () => {
           href={practice.workshops.href}
           id="workshops"
           data-reveal
-          className="group hover-lift flex min-h-[220px] w-full scroll-mt-28 flex-col justify-between gap-7 rounded-panel bg-ink px-10 py-9 no-underline"
+          className="group hover-lift flex min-h-[220px] w-full scroll-mt-28 flex-col justify-between gap-7 rounded-panel bg-ink px-5 py-8 no-underline md:px-10 md:py-9"
         >
-          <span className="flex max-w-[720px] flex-col gap-4">
+          <div className="flex max-w-[720px] flex-col gap-4">
             <Eyebrow variant="card" onDark>
               {practice.workshops.overline}
             </Eyebrow>
-            <span className="text-h2 font-bold text-white">
+            <h3 className="m-0 break-words text-h2 font-bold text-white">
               {practice.workshops.title}
-            </span>
+            </h3>
             <span className="text-body text-blue-100">
               {practice.workshops.body}
             </span>
-          </span>
+          </div>
           <span className="inline-flex items-center gap-2">
             <span className="text-copy font-semibold tracking-button text-gold">
               {practice.workshops.cta}
             </span>
-            <ArrowIcon size={16} />
+            <ArrowIcon size={16} external={isExternal(practice.workshops.href)} />
           </span>
         </ResourceLink>
 
@@ -53,14 +54,14 @@ const CareerPractice = () => {
               data-reveal
               className="group hover-lift flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel bg-blue-25 px-9 pt-9 pb-8 no-underline"
             >
-              <span className="flex max-w-[520px] flex-col gap-4">
+              <div className="flex max-w-[520px] flex-col gap-4">
                 <Eyebrow variant="card">{card.overline}</Eyebrow>
-                <span className="text-h3 font-semibold text-ink">{card.title}</span>
+                <h3 className="m-0 text-h3 font-semibold text-ink">{card.title}</h3>
                 <span className="text-copy text-ink-soft">{card.body}</span>
-              </span>
+              </div>
               <span className="inline-flex items-center gap-2">
                 <span className="text-small font-semibold text-ink">{card.cta}</span>
-                <ArrowIcon size={16} />
+                <ArrowIcon size={16} external={isExternal(card.href)} />
               </span>
             </ResourceLink>
           ))}
