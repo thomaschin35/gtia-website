@@ -1,63 +1,80 @@
 import { Link } from "react-router-dom";
-import Eyebrow from "../shared/Eyebrow";
+import SectionHeading from "../shared/SectionHeading";
+import ArrowIcon from "../shared/ArrowIcon";
+import { buttonClass } from "../shared/buttonClass";
+import { missionCards } from "../about/missionData";
+
+// Web-sized copies of homepage/gtia-family.jpg.
+const PHOTO = "/assets/images/home/mission/gtia-family";
 
 /**
- * Mission — from Paper "GTIA Homepage — Desktop" / Mission (13-0).
- * Left copy (620px bound) + right image panel (468×360, radius-lg).
+ * Mission: the statement, then a wide photo of the whole community with the
+ * three mission pillars (shared with the About page) overlapping its bottom.
  */
 const Mission = () => {
   return (
     <section className="w-full bg-white">
-      <div className="page-container flex flex-col items-stretch gap-12 py-section lg:flex-row lg:items-center lg:justify-between lg:gap-[72px]">
-        {/* Up to 620px, the Paper bound, so the headline wraps */}
-        <div className="box-border flex w-[min(620px,100%)] max-w-[620px] min-w-0 shrink-0 flex-col items-start gap-7 text-left lg:w-auto lg:shrink lg:basis-[620px]">
-          <Eyebrow data-reveal>OUR MISSION</Eyebrow>
+      <div className="page-container flex flex-col items-center gap-7 py-section md:gap-10">
+        <SectionHeading
+          align="center"
+          size="h1"
+          eyebrow="OUR MISSION"
+          title={
+            <>
+              Bringing Georgia Tech to the world, and the world to
+              Georgia&nbsp;Tech.
+            </>
+          }
+          className="max-w-[780px] text-balance"
+        />
 
-          <h2
-            data-reveal
-            className="m-0 w-full break-words text-h1 font-bold text-ink"
-          >
-            Bringing Georgia Tech to the world, and the world to Georgia&nbsp;Tech.
-          </h2>
+        <div className="w-full">
+          <figure data-reveal="scale" className="relative m-0">
+            {/* Phones show the whole photo; wider screens trim the ceiling. */}
+            <img
+              src={`${PHOTO}.jpg`}
+              srcSet={`${PHOTO}-1200.jpg 1200w, ${PHOTO}.jpg 2400w`}
+              sizes="(min-width: 1440px) 1312px, 100vw"
+              width="2400"
+              height="1600"
+              alt="GTIA members dressed up for a group photo at a formal dinner"
+              className="aspect-[3/2] h-auto w-full rounded-panel object-cover object-bottom shadow-card md:aspect-[11/5]"
+            />
+            <figcaption className="absolute top-3 left-3 rounded-pill bg-white px-4 py-2 text-small font-semibold text-ink md:top-5 md:left-5">
+              Our GTIA family
+            </figcaption>
+          </figure>
 
-          <Link
-            to="/about"
+          {/* The overlap grows with the photo so it never covers anyone. */}
+          <ul
             data-reveal
-            className="group inline-flex items-center gap-3 text-copy font-semibold tracking-nav text-ink no-underline transition-opacity hover:opacity-70"
+            className="relative mx-auto -mt-3 grid w-[calc(100%-1.5rem)] max-w-[960px] divide-y divide-line rounded-card bg-white px-5 py-1.5 shadow-float md:-mt-6 md:w-[calc(100%-4rem)] md:grid-cols-3 md:divide-x md:divide-y-0 md:px-2 md:py-6 xl:-mt-10"
           >
-            ABOUT US
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0 transition-transform group-hover:translate-x-1"
-            >
-              <circle
-                cx="12"
-                cy="12"
-                r="11"
-                stroke="var(--color-gold)"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M9 12h6M12 9l3 3-3 3"
-                stroke="var(--color-ink)"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+            {missionCards.map((card) => (
+              <li
+                key={card.id}
+                className="flex items-center gap-4 py-3.5 md:flex-col md:gap-2 md:px-3 md:py-0 md:text-center lg:flex-row lg:justify-center lg:gap-4 lg:text-left"
+              >
+                <img
+                  src={card.icon}
+                  alt=""
+                  className="size-11 shrink-0 object-contain lg:size-14"
+                />
+                <div className="min-w-0">
+                  <h3 className="m-0 text-h3 font-bold text-ink">
+                    {card.title}
+                  </h3>
+                  <p className="m-0 text-copy text-ink-soft">{card.short}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <img
-            data-reveal="scale"
-            src="/assets/images/events/night-market.jpg"
-            alt="Night Market"
-            className="h-[240px] w-full shrink-0 rounded-panel object-cover sm:h-[300px] lg:ml-auto lg:aspect-[620/380] lg:h-auto lg:w-auto lg:min-w-0 lg:max-w-[620px] lg:shrink lg:basis-[620px]"
-          />
+        <Link to="/about" data-reveal className={buttonClass()}>
+          About us
+          <ArrowIcon />
+        </Link>
       </div>
     </section>
   );
