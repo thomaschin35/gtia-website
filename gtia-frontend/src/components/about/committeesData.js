@@ -1,6 +1,6 @@
 // Photos live in public/assets/images/about/committees/. Keep new ones about
-// 1400px wide and without location data. `imageFocus` sets which part of the
-// photo stays in view when it is cropped. `tint` shows while a photo loads;
+// 1400px wide. `imageFocus` sets which part of the photo stays in view when it
+// is cropped. `tint` shows while a photo loads;
 // the colour values are in src/styles/tailwind.css.
 export const committees = [
   {

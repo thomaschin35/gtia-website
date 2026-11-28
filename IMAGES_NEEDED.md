@@ -15,6 +15,6 @@ Please export photos at no more than about 2000px on the long side (JPG, under 5
 
 ## Already fixed, nothing needed
 
-- About, Committees: the gallery uses one photo per committee in `assets/images/about/committees/`. To swap one, replace the file (landscape, about 1400px wide, without location data). The postcard art and stamps are no longer needed.
+- About, Committees: the gallery uses one photo per committee in `assets/images/about/committees/`. To swap one, replace the file (landscape, about 1400px wide). The postcard art and stamps are no longer needed.
 
 - About, Who We Are (`about/about-us.JPG`) and Executive Board (`about/exec-board.PNG`): the files were there, but the code used a path that broke in production builds. The path is fixed now.
