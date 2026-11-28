@@ -1,6 +1,7 @@
 import ArrowIcon from "../shared/ArrowIcon";
 import SectionHeading from "../shared/SectionHeading";
 import { buttonClass } from "../shared/buttonClass";
+import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
 import { join } from "./resourcesData";
 
@@ -9,7 +10,7 @@ import { join } from "./resourcesData";
  */
 const Join = () => {
   return (
-    <section id="join" className="join w-full scroll-mt-28 bg-white">
+    <section id="join" className="join w-full scroll-mt-28 bg-blue-25">
       <div className="page-container flex flex-col gap-12 py-section">
         <SectionHeading
           split
@@ -24,7 +25,7 @@ const Join = () => {
             <article
               key={step.number}
               data-reveal
-              className="flex w-full flex-col gap-6 rounded-panel bg-blue-25 p-8"
+              className="flex w-full flex-col gap-6 rounded-panel bg-white p-8"
             >
               <span className="text-h1 font-bold text-gold-text">{step.number}</span>
               <h3 className="m-0 text-h3 font-bold text-ink">{step.title}</h3>
@@ -33,10 +34,13 @@ const Join = () => {
           ))}
         </div>
 
-        <ResourceLink href={join.href} className={buttonClass()} data-reveal>
-          {join.cta}
-          <ArrowIcon />
-        </ResourceLink>
+        <div data-reveal className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ResourceLink href={join.href} className={buttonClass()}>
+            {join.cta}
+            <ArrowIcon />
+          </ResourceLink>
+          <span className="select-all text-small text-meta">{CONTACT_EMAIL}</span>
+        </div>
       </div>
     </section>
   );

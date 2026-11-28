@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { footerColumns } from "./footerData";
 import { buttonClass } from "../shared/buttonClass";
+import { CONTACT_EMAIL } from "../shared/contact";
 
 /**
  * Footer — Paper Footer section (3V-0).
@@ -22,15 +23,18 @@ const Footer = () => {
               Have any questions? We're here to help.
             </h2>
             <p className="m-0 text-copy text-blue-100">
-              Reach out and a member of our team will get back to you.
+              Reach out and a member of our team will reply within a week.
             </p>
             <a
-              href="mailto:gtia@gatech.edu"
+              href={`mailto:${CONTACT_EMAIL}`}
               className={buttonClass({ variant: "accent" })}
             >
               Talk to us
               <Mail className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
             </a>
+            <span className="select-all text-small text-blue-100">
+              {CONTACT_EMAIL}
+            </span>
           </div>
 
           <div

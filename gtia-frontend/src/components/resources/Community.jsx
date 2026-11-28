@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
+import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
 import { community } from "./resourcesData";
 
@@ -89,16 +90,28 @@ const Community = () => {
                           {card.body}
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-2">
-                        <span
-                          className={cn(
-                            "text-small font-semibold",
-                            ink ? "text-gold" : "text-gold-text"
-                          )}
-                        >
-                          {card.cta}
+                      <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span className="inline-flex items-center gap-2">
+                          <span
+                            className={cn(
+                              "text-small font-semibold",
+                              ink ? "text-gold" : "text-gold-text"
+                            )}
+                          >
+                            {card.cta}
+                          </span>
+                          <ArrowIcon size={16} />
                         </span>
-                        <ArrowIcon size={16} />
+                        {card.href.startsWith("mailto:") && (
+                          <span
+                            className={cn(
+                              "text-small",
+                              ink ? "text-blue-100" : "text-meta"
+                            )}
+                          >
+                            {CONTACT_EMAIL}
+                          </span>
+                        )}
                       </span>
                     </ResourceLink>
                   );

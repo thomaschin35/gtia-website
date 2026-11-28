@@ -38,8 +38,8 @@ const Resources = () => {
       <Career />
       <Community />
       <Mentorship />
-      <Join />
       <Help />
+      <Join />
       <Footer />
     </div>
   );

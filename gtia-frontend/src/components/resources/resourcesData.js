@@ -8,8 +8,7 @@ import {
   PlaneLanding,
   Users,
 } from "lucide-react";
-
-export const CONTACT_EMAIL = "info@gtiambassadors.com";
+import { CONTACT_EMAIL } from "../shared/contact";
 
 const ISSS = "https://isss.oie.gatech.edu";
 
@@ -260,8 +259,8 @@ export const help = {
   ask: {
     overline: "STILL LOOKING?",
     title: "Ask an ambassador.",
-    body: "If it isn’t on this page, it still matters. Write us — someone will help you find the next step.",
-    cta: "Ask us anything",
+    body: "If it isn’t on this page, it still matters. Write to us and someone will help you find the next step.",
+    cta: "Email us",
     href: `mailto:${CONTACT_EMAIL}`,
   },
 };

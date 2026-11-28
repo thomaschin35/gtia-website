@@ -2,6 +2,7 @@ import ArrowIcon from "../shared/ArrowIcon";
 import Eyebrow from "../shared/Eyebrow";
 import SectionHeading from "../shared/SectionHeading";
 import { buttonClass } from "../shared/buttonClass";
+import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
 import { mentorship } from "./resourcesData";
 
@@ -39,13 +40,18 @@ const Mentorship = () => {
               </h3>
               <p className="m-0 text-copy text-ink-soft">{mentorship.cardBody}</p>
             </div>
-            <ResourceLink
-              href={mentorship.href}
-              className={buttonClass({ className: "shrink-0 whitespace-nowrap" })}
-            >
-              {mentorship.cta}
-              <ArrowIcon />
-            </ResourceLink>
+            <div className="flex shrink-0 flex-col items-start gap-2.5 lg:items-center">
+              <ResourceLink
+                href={mentorship.href}
+                className={buttonClass({ className: "whitespace-nowrap" })}
+              >
+                {mentorship.cta}
+                <ArrowIcon />
+              </ResourceLink>
+              <span className="select-all text-small text-meta">
+                {CONTACT_EMAIL}
+              </span>
+            </div>
           </div>
         </div>
       </div>
