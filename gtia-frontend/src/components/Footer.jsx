@@ -11,7 +11,7 @@ const Footer = () => {
             <br className="d-none d-md-block" />
             <span className="d-md-none"> </span>We're here to help.
           </h2>
-          <a href="mailto:gtia@gatech.edu" className="footer-help-link">
+          <a href="mailto:info@gtiambassadors.com" className="footer-help-link">
             Talk to us{" "}
             <span className="footer-help-icon">
               <i className="bi bi-envelope-fill"></i>
@@ -34,7 +34,6 @@ const Footer = () => {
             <div className="col">
               <div className="footer-link-col">
                 <div className="footer-link-title">Resources</div>
-                <a href="#" className="footer-link">Interactive Guide</a>
                 <a href="#" className="footer-link">Transition to ATL</a>
                 <a href="#" className="footer-link">Academic Resources</a>
                 <a href="#" className="footer-link">Career Resources</a>

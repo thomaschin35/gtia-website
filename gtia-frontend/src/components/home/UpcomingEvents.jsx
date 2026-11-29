@@ -1,44 +1,27 @@
-import React from "react";
-import { Container } from "react-bootstrap";
-import EventCarousel from "./EventCarousel";
-import DecorativePath from "./DecorativePath";
+import EventCard from "./EventCard";
+import { upcomingEvents } from "./eventsData";
+import SectionHeading from "../shared/SectionHeading";
 
+/**
+ * Upcoming Events — Paper Events section (1I-0): centered heading + 3-card row.
+ */
 const UpcomingEvents = () => {
-  // Sample event data, would be replaced with actual data from an API
-  const events = [
-    {
-      id: 1,
-      title: "Night Market",
-      date: "November 8, 2025",
-      image: "/placeholder.jpg",
-      description: "Lorem ipsum dolor sit amet...",
-    },
-    {
-      id: 2,
-      title: "Culture Fest",
-      date: "December 10, 2025",
-      image: "/placeholder.jpg",
-      description: "Lorem ipsum dolor sit amet...",
-    },
-    {
-      id: 3,
-      title: "Culture Fest",
-      date: "December 10, 2025",
-      image: "/placeholder.jpg",
-      description: "Lorem ipsum dolor sit amet...",
-    }
-  ];
-
   return (
-    <section id="upcoming-events" className="upcoming-events-viewport position-relative">
-      {/* Mobile decorative path - behind title */}
-      <DecorativePath className="decorative-path-mobile" />
-      <Container className="h-100 d-flex flex-column">
-        <div className="text-center mb-3 mb-md-4 section-title-text position-relative">Upcoming Events</div>
-        <div className="flex-grow-1 d-flex align-items-center">
-          <EventCarousel />
+    <section className="w-full bg-blue-25">
+      <div className="page-container flex flex-col items-center gap-12 py-section">
+        <SectionHeading
+          size="h1"
+          align="center"
+          eyebrow="WHAT'S HAPPENING"
+          title="Upcoming Events"
+        />
+
+        <div className="flex w-full flex-wrap items-stretch justify-center gap-7">
+          {upcomingEvents.map((event) => (
+            <EventCard key={event.id} data-reveal {...event} />
+          ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 };

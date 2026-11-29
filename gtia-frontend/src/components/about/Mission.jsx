@@ -1,80 +1,49 @@
-import React from "react";
+import { missionCards } from "./missionData";
+import SectionHeading from "../shared/SectionHeading";
 
+/**
+ * Our Mission — from Paper "GTIA About — Desktop" / Our Mission.
+ */
 const Mission = () => {
   return (
-    <section className="mission-section" id="mission">
-      <div className="mission-container">
-        <div className="mission-content">
-          <div className="mission-header">
-            <h1 className="mission-title">Our Mission</h1>
-            <div className="mission-cards">
-              <div className="mission-card">
-                <div className="card-top">
-                  <img
-                    src="/assets/images/about/mission-support.svg"
-                    alt="Guide"
-                    className="card-icon"
-                  />
-                  <div className="card-text">
-                    <h1 className="card-title">Support</h1>
-                    <p className="card-subtitle">International Students</p>
-                  </div>
-                </div>
-                <p className="card-description">
-                  We aim to support incoming international students in
-                  integrating with the Georgia Tech community, fostering their
-                  early personal growth, and promoting and enhancing the
-                  Institute’s diversity. <br />
-                </p>
-              </div>
+    <section id="mission" className="w-full scroll-mt-28 bg-blue-25">
+      <div className="page-container flex flex-col items-center gap-12 py-section">
+        <SectionHeading align="center" title="Our Mission" />
 
-              <div className="mission-card">
-                <div className="card-top">
-                  <img
-                    src="/assets/images/about/mission-celebrate.svg"
-                    alt="Connect"
-                    className="card-icon"
-                  />
-                  <div className="card-text">
-                    <h1 className="card-title">Celebrate</h1>
-                    <p className="card-subtitle">Cultural Diversity</p>
-                  </div>
+        <div className="flex w-full flex-col items-center justify-center gap-6 lg:flex-row lg:items-stretch">
+          {missionCards.map((card) => {
+            return (
+              <article
+                key={card.id}
+                data-reveal
+                className="flex min-h-[440px] w-full max-w-[420px] flex-none flex-col items-center gap-6 rounded-panel bg-white px-7 pt-8 pb-10 shadow-soft lg:w-[420px] lg:max-w-full lg:flex-1"
+              >
+                <div className="flex size-[88px] shrink-0 items-center justify-center ">
+                  <img src={card.icon} alt={card.title} className="w-full h-full object-contain" />
                 </div>
-                <p className="card-description">
-                  We engage the general student body in events and activities
-                  that promote international culture and diversity, many of
-                  which are supported by the Office of International Education.
-                </p>
-              </div>
 
-              <div className="mission-card">
-                <div className="card-top">
-                  <img
-                    src="/assets/images/about/mission-enrich.svg"
-                    alt="Empower"
-                    className="card-icon"
-                  />
-                  <div className="card-text">
-                    <h1 className="card-title">Enrich</h1>
-                    <p className="card-subtitle">Member Experiences</p>
-                  </div>
+                <div className="flex flex-col items-center gap-1 text-center">
+                  <h3 className="m-0 text-title font-bold text-ink">
+                    {card.title}
+                  </h3>
+                  <p className="m-0 text-body font-semibold leading-6 text-ink">
+                    {card.subtitle}
+                  </p>
                 </div>
-                <p className="card-description">
-                  We aim to foster a culture that encourages our members to
-                  consider how they can support and advocate for Georgia Tech’s
-                  international community at large. <br />
-                  We continuously promote honest and sometimes difficult
-                  discussions, with the aim of broadening the perspectives of
-                  our members and increasing member engagement.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="mission-bottom">
-          <p className="mission-tagline">
-            "Bringing <span className="quote-light-gold-letter">Georgia Tech</span> to the world and the <span className="quote-light-gold-letter">world</span> to Georgia Tech"
-          </p>
+
+                <div className="flex w-full max-w-[252px] flex-col gap-4">
+                  {card.description.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 32)}
+                      className="m-0 text-center text-copy text-ink-soft"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

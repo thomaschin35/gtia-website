@@ -1,0 +1,348 @@
+/*
+ * GTIA design tokens: the single source of truth for colour, type, spacing,
+ * radius and shadow. DESIGN.md at the repo root says when to use each one.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* `static` keeps every token available as a CSS variable, used or not. */
+@theme static {
+  --font-sans: "Outfit", sans-serif;
+
+  /* Brand */
+  --color-ink: #01324b;
+  --color-ink-soft: #3a5a70;
+  --color-gold: #cbac4d; /* rules, icons, fills, and text on ink */
+  --color-gold-text: #7a6230; /* gold text on light backgrounds */
+  --color-gt-gold: #b3a369; /* Georgia Tech gold, decoration only */
+  --color-blue: #93d5f6;
+  --color-blue-100: #ceefff;
+  --color-blue-50: #e4f6ff;
+  --color-blue-25: #f1faff;
+  --color-white: #fbfeff;
+
+  /* Neutrals */
+  --color-meta: #4e6270; /* small secondary text */
+  --color-grey: #a9b1b5; /* decorative icons only, too light for text */
+  --color-line: #dde8ef;
+
+  /* Committee postcard tints */
+  --color-tint-external: #b7d8c6;
+  --color-tint-internal: #8aa3b8;
+  --color-tint-finance: #c9a07a;
+  --color-tint-marketing: #d4b46a;
+  --color-tint-outreach: #6ba8b8;
+
+  /* Type scale. Each size carries its line height, headings carry tracking,
+     and the three largest scale with the screen width. */
+  --text-display: clamp(2.5rem, 1.5rem + 3.6vw, 4rem); /* 40 to 64 */
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); /* 32 to 44 */
+  --text-h1--line-height: 1.18;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); /* 28 to 36 */
+  --text-h2--line-height: 1.22;
+  --text-h2--letter-spacing: -0.01em;
+  --text-title: 1.75rem; /* 28 */
+  --text-title--line-height: 1.22;
+  --text-title--letter-spacing: -0.02em;
+  --text-h3: 1.375rem; /* 22 */
+  --text-h3--line-height: 1.27;
+  --text-item: 1.0625rem; /* 17 */
+  --text-item--line-height: 1.3;
+  --text-body: 1.125rem; /* 18 */
+  --text-body--line-height: 1.556;
+  --text-copy: 1rem; /* 16 */
+  --text-copy--line-height: 1.5;
+  --text-ui: 0.9375rem; /* 15 */
+  --text-ui--line-height: 1.2;
+  --text-small: 0.875rem; /* 14 */
+  --text-small--line-height: 1.29;
+  --text-label: 0.8125rem; /* 13 */
+  --text-label--line-height: 1.23;
+  --text-caption: 0.75rem; /* 12 */
+  --text-caption--line-height: 1.333;
+
+  /* Letter spacing for uppercase text and buttons */
+  --tracking-button: 0.04em;
+  --tracking-nav: 0.06em;
+  --tracking-label: 0.1em;
+  --tracking-eyebrow: 0.14em;
+
+  /* Radius */
+  --radius-chip: 0.5rem; /* 8: badges */
+  --radius-card: 1rem; /* 16: cards and rows */
+  --radius-panel: 1.75rem; /* 28: large cards, photos, banners */
+  --radius-pill: 999px; /* buttons, nav */
+
+  /* Shadows, all tinted with ink */
+  --shadow-soft: 0 4px 10px rgb(1 50 75 / 0.05); /* resting, quiet */
+  --shadow-card: 0 8px 20px rgb(1 50 75 / 0.08); /* resting, raised */
+  --shadow-lift: 0 8px 24px rgb(1 50 75 / 0.1); /* hover */
+  --shadow-float: 0 12px 32px rgb(1 50 75 / 0.12); /* floating nav */
+
+  /* Layout */
+  --container-page: 90rem; /* 1440 */
+  --spacing-section: clamp(4.5rem, 7vw, 6rem); /* 72 to 96, top and bottom */
+  --spacing-nav: 9.375rem; /* 150: clears the floating nav on first sections */
+
+  /* Motion: one easing curve and a slightly longer default, so every
+     hover and focus transition feels soft instead of snapping. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: var(--ease-smooth);
+
+  /* The nav drops in once, on the first page load (see Nav.jsx). */
+  --animate-nav-in: nav-in 0.8s var(--ease-smooth) backwards;
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      translate: 0 -1rem;
+    }
+  }
+
+  /* The ambassador card on the home globe pops open as their city turns in. */
+  --animate-pop: pop 0.45s var(--ease-smooth) 0.2s backwards;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.9;
+      translate: 0 0.75rem;
+    }
+  }
+
+  /* The greetings bar above the home footer scrolls slowly. */
+  --animate-marquee: marquee 70s linear infinite;
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+}
+
+/* Centred page column with the side gutter. */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: --spacing(8);
+  @variant md {
+    padding-inline: --spacing(16);
+  }
+}
+
+/* The three brand gradients. */
+@utility bg-wash {
+  background-image: linear-gradient(180deg, var(--color-blue-25), var(--color-white));
+}
+
+@utility bg-panel {
+  background-image: linear-gradient(135deg, var(--color-blue-50), var(--color-blue-100));
+}
+
+@utility bg-banner {
+  background-image: linear-gradient(90deg, var(--color-blue-50), var(--color-blue));
+}
+
+/* A soft light behind the logo on the navy Events header (use with bg-ink).
+   The logo sits on top on phones and on the right from md up. */
+@utility bg-spotlight {
+  background-image: radial-gradient(
+    ellipse 80% 30% at 50% 17%,
+    color-mix(in srgb, var(--color-blue) 16%, transparent),
+    transparent 75%
+  );
+  @variant md {
+    background-image: radial-gradient(
+      ellipse 46% 90% at 80% 50%,
+      color-mix(in srgb, var(--color-blue) 16%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+/* Cards that are links: rise a little and pick up the hover shadow. The rise
+   is skipped when the visitor has asked for reduced motion. */
+@utility hover-lift {
+  @apply transition-[translate,box-shadow] hover:shadow-lift motion-safe:hover:-translate-y-1;
+}
+
+/*
+ * Motion
+ *
+ * Scroll reveal: add `data-reveal` to an element and it fades up the first
+ * time it scrolls into view (`data-reveal="scale"` for photos). The staggering
+ * and the `data-revealed` flag come from src/lib/motion.js. The gold rule in
+ * `Eyebrow` draws itself in when its heading is revealed.
+ *
+ * These sit outside the Tailwind layers on purpose, so the hidden starting
+ * state wins over any utility on the same element.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  translate: 0 1.5rem;
+}
+
+[data-reveal="scale"]:not([data-revealed]) {
+  translate: none;
+  scale: 0.96;
+}
+
+/* `backwards` holds the hidden state through the stagger delay, then lets go
+   so hover effects on the same element work again. */
+[data-reveal][data-revealed] {
+  animation: reveal-up 0.7s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal="scale"][data-revealed] {
+  animation: reveal-scale 0.9s var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-rule] {
+  transform-origin: left center;
+}
+
+[data-reveal]:not([data-revealed]) [data-rule] {
+  scale: 0 1;
+}
+
+[data-reveal][data-revealed] [data-rule] {
+  animation: rule-draw 0.8s var(--ease-smooth) calc(var(--reveal-delay, 0ms) + 250ms) backwards;
+}
+
+/* Reduced motion (and print): show everything straight away. */
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+
+  [data-reveal]:not([data-revealed]) [data-rule] {
+    scale: none;
+  }
+
+  [data-reveal][data-revealed],
+  [data-reveal][data-revealed] [data-rule] {
+    animation: none;
+  }
+}
+
+/* Names that shadcn / KokonutUI components expect, pointed at the brand. */
+:root {
+  --radius: 0.625rem;
+  --background: var(--color-white);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-blue-50);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-blue-25);
+  --muted-foreground: var(--color-meta);
+  --accent: var(--color-blue-100);
+  --accent-foreground: var(--color-ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-gold-text);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    line-height: 1.4;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 3px;
+  }
+
+  /* The darker gold disappears on ink, so use the bright gold there. */
+  .bg-ink :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  /* Visitors who ask their device for less motion get no CSS animation or
+     transitions, only the end state. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}
