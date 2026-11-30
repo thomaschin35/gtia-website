@@ -13,8 +13,7 @@ const Committees = () => {
 
   const open = (id, panel) => {
     if (id === activeId) return;
-    keepOnScreen(panel);
-    setActiveId(id);
+    keepOnScreen(panel, () => setActiveId(id));
   };
 
   return (

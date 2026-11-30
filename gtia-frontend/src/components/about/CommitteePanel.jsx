@@ -18,6 +18,8 @@ const CommitteePanel = ({ committee, active, onOpen }) => (
     className={cn(
       "relative w-full shrink-0 overflow-hidden rounded-panel text-left shadow-card",
       "transition-[height,flex-grow] duration-700 ease-smooth motion-reduce:transition-none",
+      // set for a moment by keepOnScreen, to close a panel without animating
+      "data-instant:transition-none data-instant:**:transition-none",
       active ? "h-100" : "h-22",
       // side by side on large screens
       "lg:h-full lg:min-w-0 lg:shrink lg:basis-0",
