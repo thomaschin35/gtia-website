@@ -1,11 +1,16 @@
 import EventCard from "./EventCard";
-import { upcomingEvents } from "./eventsData";
+import { getEvents } from "../../lib/events";
 import SectionHeading from "../shared/SectionHeading";
 
 /**
  * Upcoming Events — Paper Events section (1I-0): centered heading + 3-card row.
+ * Shows the next three events that haven't happened yet, and hides itself
+ * rather than show an empty heading when there are none.
  */
 const UpcomingEvents = () => {
+  const upcomingEvents = getEvents({ upcomingOnly: true, limit: 3 });
+  if (upcomingEvents.length === 0) return null;
+
   return (
     <section className="w-full bg-blue-25">
       <div className="page-container flex flex-col items-center gap-12 py-section">

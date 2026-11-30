@@ -1,0 +1,84 @@
+[
+  {
+    "id": "night-market-2026",
+    "title": "Night Market",
+    "category": "annual",
+    "start": "2026-11-08",
+    "location": "Tech Green",
+    "description": "Our biggest celebration of the year — food, performances, and culture from around the globe.",
+    "image": "/assets/images/homepage/night-market.png"
+  },
+  {
+    "id": "lantern-walk-2027",
+    "title": "Lantern Walk",
+    "category": "annual",
+    "start": "2027-01-14",
+    "location": "Tech Green",
+    "description": "A campus night walk lit by lanterns, music, and stories from home."
+  },
+  {
+    "id": "welcome-picnic-2026",
+    "title": "Welcome Picnic",
+    "category": "annual",
+    "start": "2026-08-18",
+    "location": "CRC Lawn",
+    "description": "Meet your cohort, grab a plate, and find your people before classes start."
+  },
+  {
+    "id": "culture-fest-2027",
+    "title": "Culture Fest",
+    "category": "annual",
+    "start": "2027-03-15",
+    "location": "Various Locations",
+    "description": "A week-long celebration of culture from around the globe.",
+    "image": "/assets/images/homepage/culture-fest.png"
+  },
+  {
+    "id": "visa-101-2026",
+    "title": "Visa 101",
+    "category": "workshop",
+    "start": "2026-09-12",
+    "location": "Clough 152",
+    "description": "Immigration basics, CPT/OPT timelines, and a Q&A with OIE staff."
+  },
+  {
+    "id": "resume-workshop-2027",
+    "title": "Résumé Workshop",
+    "category": "workshop",
+    "start": "2027-02-15",
+    "location": "Clough 152",
+    "description": "Polish your résumé with recruiters and alumni who've landed internships."
+  },
+  {
+    "id": "photo-walk-2026",
+    "title": "Photo Walk",
+    "category": "workshop",
+    "start": "2026-10-04",
+    "location": "Tech Tower",
+    "description": "Learn to shoot campus events — then cover Night Market with the team."
+  },
+  {
+    "id": "game-night-2026",
+    "title": "Game Night",
+    "category": "internal",
+    "start": "2026-09-09",
+    "location": "Student Center",
+    "description": "Board games, snacks, and a low-key night to actually know your cohort."
+  },
+  {
+    "id": "fall-retreat-2026",
+    "title": "Fall Retreat",
+    "category": "internal",
+    "start": "2026-09-21",
+    "location": "Camp Sunshine",
+    "description": "A weekend off campus to plan the year, reset, and build the team."
+  },
+  {
+    "id": "cultural-potluck-2027",
+    "title": "Cultural Potluck",
+    "category": "internal",
+    "start": "2027-03-22",
+    "location": "Student Center",
+    "description": "Bring a dish from home and share the story behind it with the GTIA family."
+  }
+]

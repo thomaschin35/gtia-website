@@ -1,17 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { scrollBehavior } from "../lib/motion";
 import { Nav, Footer } from "../components/home";
 import EventIntro from "../components/events/EventIntro";
 import EventCarousel from "../components/events/EventCarousel";
-import {
-  annualEvents,
-  workshopEvents,
-  internalEvents,
-} from "../components/events/eventsData";
+import { getEvents } from "../lib/events";
 
 const Events = () => {
   const { hash } = useLocation();
+  const { annualEvents, workshopEvents, internalEvents } = useMemo(
+    () => ({
+      annualEvents: getEvents({ category: "annual" }),
+      workshopEvents: getEvents({ category: "workshop" }),
+      internalEvents: getEvents({ category: "internal" }),
+    }),
+    []
+  );
 
   useEffect(() => {
     if (!hash) return;
