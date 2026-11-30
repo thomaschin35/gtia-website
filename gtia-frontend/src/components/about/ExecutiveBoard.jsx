@@ -1,7 +1,8 @@
 import SectionHeading from "../shared/SectionHeading";
+import { asset } from "@/lib/asset";
 
-// Path is relative to public/ (served from the site root).
-const IMAGE_SRC = "/assets/images/about/exec-board.PNG";
+// Path is relative to public/.
+const IMAGE_SRC = asset("/assets/images/about/exec-board.PNG");
 
 /**
  * Executive Board — from Paper "GTIA About — Desktop" / Executive Board (82-0).

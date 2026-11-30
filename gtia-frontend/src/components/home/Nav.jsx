@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { buttonClass } from "../shared/buttonClass";
+import { asset } from "@/lib/asset";
 
 const navItems = [
   { name: "ABOUT", href: "/about#who-we-are" },
@@ -35,7 +36,7 @@ const Nav = () => {
       <nav className="pointer-events-auto mx-auto flex max-w-[calc(var(--container-page)-4rem)] items-center justify-between rounded-pill border border-line bg-white/90 py-3.5 pl-7 pr-5 shadow-float backdrop-blur-md">
         <Link to="/#hero" onClick={() => setOpen(false)} className="flex items-center gap-4 no-underline" aria-label="GTIA home">
           <span className="flex size-[40px] shrink-0 items-center justify-center">
-            <img src="/assets/images/gtia-gold-logo.png" alt="GTIA Logo" className="w-full h-full object-contain" />
+            <img src={asset("/assets/images/gtia-gold-logo.png")} alt="GTIA Logo" className="w-full h-full object-contain" />
           </span>
           <span className="text-[24px] font-bold leading-[30px] tracking-[0.04em] text-ink">
             GTIA

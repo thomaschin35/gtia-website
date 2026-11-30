@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { AMBASSADORS, HOME_CITY } from "./globeData";
 import { getLandDots } from "./globeLand";
+import { asset } from "@/lib/asset";
 
 /**
  * Globe — the interactive 3D globe in the home hero.
@@ -546,7 +547,7 @@ const Globe = () => {
             <div className="flex items-start gap-4 p-5 pr-11">
               {person.photo ? (
                 <img
-                  src={person.photo}
+                  src={asset(person.photo)}
                   alt=""
                   className="size-16 shrink-0 rounded-pill border-[3px] object-cover"
                   style={{ borderColor: person.color }}

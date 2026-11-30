@@ -2,6 +2,7 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { testimonials, wordsPhotos } from "./testimonialsData";
 import Eyebrow from "../shared/Eyebrow";
+import { asset } from "@/lib/asset";
 
 const autoplay = (slider) => {
   let timeout;
@@ -65,7 +66,7 @@ const Testimonials = () => {
               style={{ rotate: `${photo.tilt}deg` }}
             >
               <img
-                src={photo.src}
+                src={asset(photo.src)}
                 alt={photo.alt}
                 className={`block w-full rounded-[2px] object-cover ${photo.ratio}`}
               />
@@ -110,7 +111,7 @@ const Testimonials = () => {
                 <div className="flex items-center gap-3.5">
                   {item.avatar ? (
                     <img
-                      src={item.avatar}
+                      src={asset(item.avatar)}
                       alt=""
                       className="size-14 shrink-0 rounded-pill object-cover"
                     />

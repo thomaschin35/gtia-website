@@ -4,6 +4,7 @@ import Eyebrow from "../shared/Eyebrow";
 import { buttonClass } from "../shared/buttonClass";
 import Globe from "./Globe";
 import { memberPhotos, memberStats } from "./heroData";
+import { asset } from "@/lib/asset";
 
 /**
  * Hero — from Paper "GTIA Homepage — Desktop" / Hero (D-0).
@@ -48,7 +49,7 @@ const Hero = () => {
               {memberPhotos.map((src) => (
                 <img
                   key={src}
-                  src={src}
+                  src={asset(src)}
                   alt=""
                   className="-ml-3 size-11 rounded-pill border-[3px] border-blue-25 object-cover first:ml-0"
                 />

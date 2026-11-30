@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 /**
  * One photo panel in the committee gallery. The active panel grows (taller
@@ -25,7 +26,7 @@ const CommitteePanel = ({ committee, active, onOpen }) => (
     style={{ backgroundColor: committee.tint }}
   >
     <img
-      src={committee.image}
+      src={asset(committee.image)}
       alt=""
       loading="lazy"
       decoding="async"

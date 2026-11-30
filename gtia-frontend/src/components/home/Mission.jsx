@@ -3,9 +3,10 @@ import SectionHeading from "../shared/SectionHeading";
 import ArrowIcon from "../shared/ArrowIcon";
 import { buttonClass } from "../shared/buttonClass";
 import { missionCards } from "../about/missionData";
+import { asset } from "@/lib/asset";
 
 // Web-sized copies of homepage/gtia-family.jpg.
-const PHOTO = "/assets/images/home/mission/gtia-family";
+const PHOTO = asset("/assets/images/home/mission/gtia-family");
 
 /**
  * Mission: the statement, then a wide photo of the whole community with the
@@ -56,7 +57,7 @@ const Mission = () => {
                 className="flex items-center gap-4 py-3.5 md:flex-col md:gap-2 md:px-3 md:py-0 md:text-center lg:flex-row lg:justify-center lg:gap-4 lg:text-left"
               >
                 <img
-                  src={card.icon}
+                  src={asset(card.icon)}
                   alt=""
                   className="size-11 shrink-0 object-contain lg:size-14"
                 />

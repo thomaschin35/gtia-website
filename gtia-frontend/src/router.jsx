@@ -41,7 +41,7 @@ const RootLayout = () => {
   );
 };
 
-const router = createBrowserRouter([
+const routes = [
   {
     element: <RootLayout />,
     children: [
@@ -84,6 +84,12 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+];
+
+// Routes and links are written from "/"; the router adds the folder the site is
+// served from (see `base` in vite.config.js).
+const router = createBrowserRouter(routes, {
+  basename: import.meta.env.BASE_URL,
+});
 
 export default router;

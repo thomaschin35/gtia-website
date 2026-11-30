@@ -6,6 +6,7 @@ import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
 import { isExternal } from "./links";
 import { community } from "./resourcesData";
+import { asset } from "@/lib/asset";
 
 const cardShell =
   "group hover-lift flex min-h-[240px] w-full flex-col justify-between gap-7 rounded-panel p-8 no-underline";
@@ -32,7 +33,7 @@ const Community = () => {
             className="group hover-lift overflow-hidden rounded-panel bg-white no-underline"
           >
             <img
-              src={community.postcard.image}
+              src={asset(community.postcard.image)}
               alt={community.postcard.imageAlt}
               className="h-[220px] w-full object-cover"
             />

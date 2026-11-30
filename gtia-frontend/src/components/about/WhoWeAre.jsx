@@ -1,7 +1,8 @@
 import SectionHeading from "../shared/SectionHeading";
+import { asset } from "@/lib/asset";
 
-// Path is relative to public/ (served from the site root).
-const IMAGE_SRC = "/assets/images/about/about-us.JPG";
+// Path is relative to public/.
+const IMAGE_SRC = asset("/assets/images/about/about-us.JPG");
 
 /**
  * Who We Are — from Paper "GTIA About — Desktop" / Who We Are (64-0).

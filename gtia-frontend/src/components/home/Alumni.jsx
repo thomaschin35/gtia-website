@@ -1,5 +1,6 @@
 import { alumniLogos, sponsors } from "./alumniData";
 import Eyebrow from "../shared/Eyebrow";
+import { asset } from "@/lib/asset";
 
 /**
  * Alumni + Sponsors — Paper Alumni section (36-0).
@@ -20,7 +21,7 @@ const Alumni = () => {
               <img
                 key={item.id}
                 data-reveal
-                src={item.logo}
+                src={asset(item.logo)}
                 alt={item.name}
                 className="h-16 w-auto max-w-[240px] object-contain sm:h-20"
               />
@@ -46,7 +47,7 @@ const Alumni = () => {
               <img
                 key={sponsor.id}
                 data-reveal
-                src={sponsor.logo}
+                src={asset(sponsor.logo)}
                 alt={sponsor.name}
                 className="h-16 w-auto max-h-20 max-w-[220px] object-contain sm:h-20"
               />

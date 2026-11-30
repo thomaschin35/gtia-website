@@ -1,5 +1,6 @@
 import { missionCards } from "./missionData";
 import SectionHeading from "../shared/SectionHeading";
+import { asset } from "@/lib/asset";
 
 /**
  * Our Mission — from Paper "GTIA About — Desktop" / Our Mission.
@@ -19,7 +20,7 @@ const Mission = () => {
                 className="flex min-h-[440px] w-full max-w-[420px] flex-none flex-col items-center gap-6 rounded-panel bg-white px-7 pt-8 pb-10 shadow-soft lg:w-[420px] lg:max-w-full lg:flex-1"
               >
                 <div className="flex size-[88px] shrink-0 items-center justify-center ">
-                  <img src={card.icon} alt={card.title} className="w-full h-full object-contain" />
+                  <img src={asset(card.icon)} alt={card.title} className="w-full h-full object-contain" />
                 </div>
 
                 <div className="flex flex-col items-center gap-1 text-center">

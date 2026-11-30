@@ -3,6 +3,7 @@ import { Mail } from "lucide-react";
 import { footerColumns } from "./footerData";
 import { buttonClass } from "../shared/buttonClass";
 import { CONTACT_EMAIL } from "../shared/contact";
+import { asset } from "@/lib/asset";
 
 /**
  * Footer — Paper Footer section (3V-0).
@@ -79,7 +80,7 @@ const Footer = () => {
             className="flex items-center gap-2.5 no-underline"
             aria-label="GTIA home"
           >
-            <img src="/assets/images/gtia-gold-logo.png" alt="GTIA Logo" className="size-[32px] object-contain" />
+            <img src={asset("/assets/images/gtia-gold-logo.png")} alt="GTIA Logo" className="size-[32px] object-contain" />
             <span className="text-copy font-bold leading-5 tracking-button text-white">
               GTIA
             </span>

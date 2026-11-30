@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Eyebrow from "../shared/Eyebrow";
+import { asset } from "@/lib/asset";
 
 /**
  * Event card — Paper Events / Event Card (1O-0): 400px, date badge, photo header.
@@ -36,7 +37,7 @@ const EventCard = ({
       <div className="relative flex h-[210px] shrink-0 items-start overflow-hidden bg-blue-100 p-[18px]">
         {image && (
           <img
-            src={image}
+            src={asset(image)}
             alt=""
             className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />

@@ -5,6 +5,7 @@ import { buttonClass } from "../shared/buttonClass";
 import { CONTACT_EMAIL } from "../shared/contact";
 import ResourceLink from "./ResourceLink";
 import { mentorship } from "./resourcesData";
+import { asset } from "@/lib/asset";
 
 /**
  * Mentorship — Paper "GTIA Resources — Desktop" / Mentorship (N7-0).
@@ -29,7 +30,7 @@ const Mentorship = () => {
           className="flex min-h-[280px] w-full flex-col overflow-hidden rounded-panel bg-white lg:flex-row"
         >
           <img
-            src={mentorship.image}
+            src={asset(mentorship.image)}
             alt={mentorship.imageAlt}
             className="h-[280px] w-full shrink-0 object-cover object-[40%_30%] lg:w-[320px]"
           />

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Eyebrow from "../shared/Eyebrow";
 import { buttonClass } from "../shared/buttonClass";
+import { asset } from "@/lib/asset";
 
 const jumpLinks = [
   { label: "Annual", id: "annual-events", variant: "accent" },
@@ -62,10 +63,10 @@ const EventIntro = () => {
               {/* A gif can't be paused, so reduced motion gets a still. */}
               <source
                 media="(prefers-reduced-motion: reduce)"
-                srcSet="/assets/images/home/logo-still.png"
+                srcSet={asset("/assets/images/home/logo-still.png")}
               />
               <img
-                src="/assets/images/home/logo.gif"
+                src={asset("/assets/images/home/logo.gif")}
                 alt=""
                 className="absolute -top-[10.16%] -left-[27.4%] w-[158.9%] max-w-none"
               />
