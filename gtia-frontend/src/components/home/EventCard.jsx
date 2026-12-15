@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,8 @@ const EventCard = ({
   className,
   ...props
 }) => {
+  // An uploaded photo can be taken down while the page is open or cached.
+  const [failedImage, setFailedImage] = useState(null);
   const isLink = Boolean(href) && href !== "#";
   const Wrapper = isLink ? Link : "article";
 
@@ -35,10 +38,12 @@ const EventCard = ({
       )}
     >
       <div className="relative flex h-[210px] shrink-0 items-start overflow-hidden bg-blue-100 p-[18px]">
-        {image && (
+        {image && image !== failedImage && (
           <img
             src={asset(image)}
             alt=""
+            referrerPolicy="no-referrer"
+            onError={() => setFailedImage(image)}
             className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}

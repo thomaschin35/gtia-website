@@ -5,16 +5,18 @@ import { Nav, Footer } from "../components/home";
 import EventIntro from "../components/events/EventIntro";
 import EventCarousel from "../components/events/EventCarousel";
 import { getEvents } from "../lib/events";
+import { useEvents } from "../lib/useEvents";
 
 const Events = () => {
   const { hash } = useLocation();
+  const { status, events } = useEvents();
   const { annualEvents, workshopEvents, internalEvents } = useMemo(
     () => ({
-      annualEvents: getEvents({ category: "annual" }),
-      workshopEvents: getEvents({ category: "workshop" }),
-      internalEvents: getEvents({ category: "internal" }),
+      annualEvents: getEvents(events, { category: "annual" }),
+      workshopEvents: getEvents(events, { category: "workshop" }),
+      internalEvents: getEvents(events, { category: "internal" }),
     }),
-    []
+    [events]
   );
 
   useEffect(() => {
@@ -32,7 +34,8 @@ const Events = () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
     };
-  }, [hash]);
+    // Again once the events arrive, because the lists above change height.
+  }, [hash, status]);
 
   return (
     <div className="events min-h-screen bg-white font-sans text-ink">
@@ -44,6 +47,7 @@ const Events = () => {
           eyebrow="THIS YEAR"
           title="Annual Events"
           events={annualEvents}
+          status={status}
           className="bg-transparent"
           contentClassName="pt-10"
         />
@@ -53,6 +57,7 @@ const Events = () => {
         eyebrow="ON CAMPUS"
         title="Workshop Events"
         events={workshopEvents}
+        status={status}
         className="bg-white"
       />
       <EventCarousel
@@ -60,6 +65,7 @@ const Events = () => {
         eyebrow="FOR AMBASSADORS"
         title="Internal Events"
         events={internalEvents}
+        status={status}
         className="bg-blue-25"
       />
       <Footer />

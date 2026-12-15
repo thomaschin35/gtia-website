@@ -1,14 +1,16 @@
 import EventCard from "./EventCard";
 import { getEvents } from "../../lib/events";
+import { useEvents } from "../../lib/useEvents";
 import SectionHeading from "../shared/SectionHeading";
 
 /**
  * Upcoming Events — Paper Events section (1I-0): centered heading + 3-card row.
  * Shows the next three events that haven't happened yet, and hides itself
- * rather than show an empty heading when there are none.
+ * rather than show an empty heading when there are none, or none have loaded.
  */
 const UpcomingEvents = () => {
-  const upcomingEvents = getEvents({ upcomingOnly: true, limit: 3 });
+  const { events } = useEvents();
+  const upcomingEvents = getEvents(events, { upcomingOnly: true, limit: 3 });
   if (upcomingEvents.length === 0) return null;
 
   return (

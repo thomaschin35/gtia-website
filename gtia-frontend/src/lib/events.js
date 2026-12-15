@@ -1,12 +1,14 @@
-import events from "@/data/events.json";
+import localEvents from "@/data/events.json";
+import { EVENTS_SHEET_URL } from "@/data/eventsSource";
+import { fetchSheetEvents } from "./eventsSheet";
 
 /**
- * Every event on the site comes through `getEvents()`: the home page and the
- * Events page both read it, and nothing else imports events.json directly.
- * That way the store can move out of this file later (see the backend plan)
- * without touching any component.
+ * Every event on the site comes through here. Components get the store from
+ * `useEvents()` and pass it to `getEvents()` to sort and filter it. The store
+ * is the club's Google Sheet, or events.json while no Sheet is connected (see
+ * src/data/eventsSource.js).
  *
- * Fields in src/data/events.json, one entry per event:
+ * Fields of an event, from either store:
  *   id           Unique and permanent, e.g. "night-market-2026". Add the year.
  *   title        Card title.
  *   category     "annual", "workshop" or "internal". Picks the carousel.
@@ -81,6 +83,23 @@ function normalize(event) {
   return { event, start, end };
 }
 
+let loaded = EVENTS_SHEET_URL ? null : localEvents;
+let request = null;
+
+/** The store if it is already here, otherwise null. */
+export const loadedEvents = () => loaded;
+
+/** Fetches the Sheet once per page load, and again only after a failure. */
+export function loadEvents() {
+  if (loaded) return Promise.resolve(loaded);
+  request ??= fetchSheetEvents(EVENTS_SHEET_URL)
+    .then((events) => (loaded = events))
+    .finally(() => {
+      request = null;
+    });
+  return request;
+}
+
 const sortKey = ({ start }) => `${start.date} ${start.time || "00:00"}`;
 
 /** What EventCard expects: day and month are derived from `start`. */
@@ -103,18 +122,17 @@ function toCard({ event, start }) {
  * events, most recent first. An event counts as upcoming until the end of its
  * last day in Atlanta.
  *
+ * @param {object[]} events             The store, from useEvents().
  * @param {object}  [options]
  * @param {string}  [options.category]      "annual", "workshop" or "internal".
  * @param {boolean} [options.upcomingOnly]  Leave out events that have passed.
  * @param {number}  [options.limit]         Keep only the first N.
  * @param {Date}    [options.now]           For testing; defaults to now.
  */
-export function getEvents({
-  category,
-  upcomingOnly = false,
-  limit,
-  now = new Date(),
-} = {}) {
+export function getEvents(
+  events,
+  { category, upcomingOnly = false, limit, now = new Date() } = {}
+) {
   const today = atlanta(now).date;
   const rows = events
     .filter((event) => !category || event.category === category)
