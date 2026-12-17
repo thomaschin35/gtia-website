@@ -1,0 +1,69 @@
+# Builds gtia-frontend and publishes the finished files to the `plesk` branch.
+# The Georgia Tech Plesk server runs Node 14, which is too old to build the
+# site, so GitHub builds it and Plesk's Git tool only pulls the result into
+# httpdocs. Never edit the `plesk` branch by hand; the next run replaces it.
+name: Build for Plesk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One publish at a time; a running one is allowed to finish.
+concurrency:
+  group: plesk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gtia-frontend/package-lock.json
+
+      - run: npm ci
+        working-directory: gtia-frontend
+
+      # No BASE_PATH, so the site is built for the domain root (gtia.gtorg.gatech.edu/).
+      - run: npm run build
+        working-directory: gtia-frontend
+
+      - name: Publish the build to the plesk branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          out="$RUNNER_TEMP/plesk"
+
+          # Continue the branch's history so Plesk can pull it with a plain
+          # fast-forward; start it fresh the first time.
+          if git ls-remote --exit-code --heads "$remote" plesk >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch plesk "$remote" "$out"
+          else
+            git init --quiet --initial-branch=plesk "$out"
+            git -C "$out" remote add origin "$remote"
+          fi
+
+          # Swap the old files for the new build (keeping .git).
+          find "$out" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a gtia-frontend/build/. "$out/"
+
+          cd "$out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The build is the same as the plesk branch; nothing to publish."
+            exit 0
+          fi
+          git commit --quiet -m "Build of ${GITHUB_SHA::7}"
+          git push --quiet origin plesk

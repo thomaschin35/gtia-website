@@ -11,7 +11,6 @@ Please export photos at no more than about 2000px on the long side (JPG, under 5
 | Home + Events, event cards | One photo per event: Lantern Walk, Welcome Picnic, Visa 101, Résumé Workshop, Photo Walk, Game Night, Fall Retreat, Cultural Potluck. Landscape, shown about 400×210. They show a plain blue header today. | `assets/images/events/<event-id>.jpg` (the `id` in `events.json`, e.g. `lantern-walk-2027`) | `image` in `src/data/events.json` (the home page reads the same file) |
 | Home, Testimonials | Headshots for each real testimonial, square, at least 112px. A gold circle shows without one. | `assets/images/testimonials/<name>.jpg` | `avatar` in `src/components/home/testimonialsData.js` |
 | Home, Alumni | Apple logo (transparent PNG or SVG). It's a text wordmark today. | `assets/images/apple.png` | `logo` in `src/components/home/alumniData.js` |
-| Home, Hero | Final globe art. `home/globe1.png` is marked as a placeholder in the code; there are new candidates in `home/` (`globe.jpeg`, `Gemini_Generated_Image_...jpeg`). | `assets/images/home/` | `GLOBE_SRC` in `src/components/home/Hero.jsx` |
 
 ## Already fixed, nothing needed
 
