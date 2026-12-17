@@ -5,7 +5,7 @@ import { buttonClass } from "../shared/buttonClass";
 import { missionCards } from "../about/missionData";
 import { asset } from "@/lib/asset";
 
-// Web-sized copies of homepage/gtia-family.jpg.
+// Web-sized copies of the club photo (1200px and 2400px wide).
 const PHOTO = asset("/assets/images/home/mission/gtia-family");
 
 /**

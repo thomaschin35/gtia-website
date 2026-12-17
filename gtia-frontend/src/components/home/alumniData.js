@@ -1,10 +1,10 @@
 // Homepage alumni + sponsors — Paper names, existing PNG paths.
-// Apple has no logo yet; render as a wordmark until one is added.
 
 export const alumniLogos = [
   { id: "amazon", name: "amazon", logo: "/assets/images/amazon.png" },
   { id: "google", name: "Google", logo: "/assets/images/google.png" },
-  { id: "apple", name: "Apple" },
+  { id: "bcg", name: "BCG", logo: "/assets/images/bcg.png" },
+  { id: "datadog", name: "Datadog", logo: "/assets/images/datadog.png" },
   { id: "jnj", name: "J&J", logo: "/assets/images/jnj.png" },
   { id: "cmu", name: "Carnegie Mellon", logo: "/assets/images/cmu.png" },
 ];

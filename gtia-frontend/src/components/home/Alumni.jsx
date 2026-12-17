@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 
 /**
  * Alumni + Sponsors — Paper Alumni section (36-0).
- * PNG logos in the Paper row; Apple falls back to a wordmark.
+ * PNG logos in the Paper row; an entry without a logo falls back to a wordmark.
  * Sponsor marks are the existing PNGs only (no cards or labels).
  */
 const Alumni = () => {
